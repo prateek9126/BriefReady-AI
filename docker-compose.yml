@@ -1,0 +1,18 @@
+services:
+  briefready-api:
+    build: .
+    container_name: briefready-api
+    ports:
+      - "4500:4500"
+    environment:
+      - NODE_ENV=production
+      - PORT=4500
+      - JWT_SECRET=${JWT_SECRET:-change-this-docker-secret-in-production-32chars}
+      - CORS_ORIGIN=http://localhost:5173
+      - DATA_DIR=/app/server/data
+    volumes:
+      - briefready_json_data:/app/server/data
+    restart: unless-stopped
+
+volumes:
+  briefready_json_data:

@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: briefready-api
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.js
+    disk:
+      name: briefready-json-disk
+      mountPath: /opt/render/project/src/server/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4500
+      - key: DATA_DIR
+        value: /opt/render/project/src/server/data
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false

@@ -1,0 +1,141 @@
+{
+  "info": {
+    "name": "BriefReady API Collection (Node.js + Express + Persistent JSON Storage)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Complete REST API collection for testing BriefReady authentication, JSON-backed projects, two-pass audits, requirements, scope baselines, ML recommendations, analytics, and reviews."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4500/api" },
+    { "key": "projectId", "value": "audit-ecommerce-portal" }
+  ],
+  "item": [
+    {
+      "name": "Health & JSON Storage Diagnostics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth — Register User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Priya Sharma\",\n  \"email\": \"priya@studio.dev\",\n  \"password\": \"SecurePass#2026\",\n  \"role\": \"Agency Lead\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "Auth — Login (Seeded Demo Account)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"alex@briefready.dev\",\n  \"password\": \"BriefReady#2026\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Auth — Current Session (/me)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "Projects — List User Projects",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/projects"
+      }
+    },
+    {
+      "name": "Projects — Submit Client Message & Run Audit",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"projectName\": \"Fintech Client Portal\",\n  \"clientName\": \"Acme Ventures\",\n  \"category\": \"SaaS Web App\",\n  \"source\": \"Slack\",\n  \"message\": \"Need user login, Stripe billing, and analytics dashboard on some pages ASAP.\"\n}"
+        },
+        "url": "{{baseUrl}}/projects/audit"
+      }
+    },
+    {
+      "name": "Projects — Manage Requirement (Strict Approval Guardrail)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"group\": \"missing\",\n  \"mode\": \"confirmed\",\n  \"evidenceQuote\": \"Client confirmed Stripe USD on Dec 11\",\n  \"approvalNote\": \"Approved via WhatsApp\"\n}"
+        },
+        "url": "{{baseUrl}}/projects/{{projectId}}/requirements/missing-provider"
+      }
+    },
+    {
+      "name": "Projects — Lock Scope Baseline v1.0",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/projects/{{projectId}}/baseline/lock"
+      }
+    },
+    {
+      "name": "Projects — Scope-Shield Diff Check",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"followUpMessage\": \"Also can we add multi-language support and an iOS mobile app?\"\n}"
+        },
+        "url": "{{baseUrl}}/projects/{{projectId}}/scope-diff"
+      }
+    },
+    {
+      "name": "ML — Historical Briefs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/ml/historical-briefs"
+      }
+    },
+    {
+      "name": "ML — Recommendations for Project",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/ml/recommendations/{{projectId}}"
+      }
+    },
+    {
+      "name": "Analytics — User Dashboard Summary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/analytics/summary"
+      }
+    },
+    {
+      "name": "Reviews — List Approved & Sample Reviews",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reviews"
+      }
+    },
+    {
+      "name": "Reviews — Submit Feedback",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rohan Mehta\",\n  \"email\": \"rohan@studio.dev\",\n  \"rating\": 5,\n  \"comment\": \"BriefReady caught vague timeline words before our kickoff call!\"\n}"
+        },
+        "url": "{{baseUrl}}/reviews"
+      }
+    }
+  ]
+}
