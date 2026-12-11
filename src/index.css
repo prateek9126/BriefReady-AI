@@ -1,29 +1,112 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  color-scheme: light;
+  --br-bg: #F6F8FC;
+  --br-surface: #FFFFFF;
+  --br-surface-subtle: #F6F8FC;
+  --br-border: #E2E8F0;
+  --br-text: #0F172A;
+  --br-text-muted: #64748B;
+  --br-accent: #059669;
+  --br-accent-hover: #047857;
+  --br-accent-secondary: #6366F1;
+  --br-accent-soft: #ECFDF5;
+  --br-grid-line: rgba(15, 23, 42, 0.045);
+  --br-glow-mint: rgba(16, 185, 129, 0.14);
+  --br-glow-indigo: rgba(99, 102, 241, 0.13);
+  --br-glow-center: rgba(20, 184, 166, 0.08);
+  --br-svg-ellipse: rgba(203, 213, 225, 0.45);
+  --br-svg-card: #FFFFFF;
+  --br-svg-card-em-stroke: #E2E8F0;
+  --br-svg-card-ind-stroke: #E2E8F0;
+  --br-svg-em-title: #059669;
+  --br-svg-em-bg: #ECFDF5;
+  --br-svg-em-text: #065F46;
+  --br-svg-amb-bg: #FFFBEB;
+  --br-svg-amb-text: #92400E;
+  --br-svg-ind-title: #6366F1;
+  --br-svg-ind-bg: #EEF2FF;
+  --br-svg-ind-text: #4338CA;
+  --br-svg-ind-stroke: #C7D2FE;
+  --br-svg-text: #0F172A;
+  --br-svg-muted: #64748B;
+  --br-svg-screen-0: #F6F8FC;
+  --br-svg-screen-1: #FFFFFF;
+  --br-svg-bezel: #CBD5E1;
+  --br-svg-bezel-stroke: #94A3B8;
+  --br-svg-base: #94A3B8;
+  --br-svg-base-lip: #64748B;
+  --br-svg-head: #E2E8F0;
+  --br-svg-head-stroke: #CBD5E1;
+  --br-svg-hair: #334155;
+  --br-svg-torso: #334155;
+  --br-svg-torso-stroke: #475569;
+  --br-svg-inner-bar: #FFFFFF;
+  --br-svg-inner-line: #E2E8F0;
+}
+
+html.dark,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --br-bg: #060B10;
+  --br-surface: #111923;
+  --br-surface-subtle: #0B1319;
+  --br-border: #1E293B;
+  --br-text: #F8FAFC;
+  --br-text-muted: #94A3B8;
+  --br-accent: #10B981;
+  --br-accent-hover: #059669;
+  --br-accent-secondary: #818CF8;
+  --br-accent-soft: rgba(16, 185, 129, 0.14);
+  --br-grid-line: rgba(255, 255, 255, 0.045);
+  --br-glow-mint: rgba(16, 185, 129, 0.16);
+  --br-glow-indigo: rgba(99, 102, 241, 0.18);
+  --br-glow-center: rgba(139, 92, 246, 0.12);
+  --br-svg-ellipse: rgba(4, 8, 13, 0.85);
+  --br-svg-card: #0B1520;
+  --br-svg-card-em-stroke: rgba(52, 211, 153, 0.45);
+  --br-svg-card-ind-stroke: rgba(168, 85, 247, 0.45);
+  --br-svg-em-title: #A7F3D0;
+  --br-svg-em-bg: rgba(16, 185, 129, 0.2);
+  --br-svg-em-text: #6EE7B7;
+  --br-svg-amb-bg: rgba(245, 158, 11, 0.22);
+  --br-svg-amb-text: #FCD34D;
+  --br-svg-ind-title: #DDD6FE;
+  --br-svg-ind-bg: rgba(99, 102, 241, 0.28);
+  --br-svg-ind-text: #E9D5FF;
+  --br-svg-ind-stroke: rgba(168, 85, 247, 0.45);
+  --br-svg-text: #F8FAFC;
+  --br-svg-muted: #94A3B8;
+  --br-svg-screen-0: #0E1B26;
+  --br-svg-screen-1: #141830;
+  --br-svg-bezel: #1E293B;
+  --br-svg-bezel-stroke: rgba(148, 163, 184, 0.35);
+  --br-svg-base: #334155;
+  --br-svg-base-lip: #0F172A;
+  --br-svg-head: #1F2D3D;
+  --br-svg-head-stroke: #38BDF8;
+  --br-svg-hair: #0F172A;
+  --br-svg-torso: #172434;
+  --br-svg-torso-stroke: rgba(99, 102, 241, 0.45);
+  --br-svg-inner-bar: #0A121B;
+  --br-svg-inner-line: #334155;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #F6F8FC;
-    color: #0F172A;
-  }
-
-  html.dark {
-    background-color: #060B10;
-    color: #F8FAFC;
+    background-color: var(--br-bg);
+    color: var(--br-text);
   }
 
   body {
     margin: 0;
-    background-color: #F6F8FC;
-    color: #0F172A;
+    background-color: var(--br-bg);
+    color: var(--br-text);
     overflow-x: hidden;
-  }
-
-  html.dark body {
-    background-color: #060B10;
-    color: #F8FAFC;
   }
 }
 
@@ -37,43 +120,50 @@
 
 .hero-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, var(--br-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--br-grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 84% 72% at 50% 34%, #000 32%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 34%, #000 32%, transparent 100%);
 }
 
-html.dark .hero-grid-pattern {
+/* Pure radial-gradient ambient washes: zero CSS filter:blur() GPU rasterization stalls */
+.hero-ambient-glow {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    radial-gradient(circle 480px at 8% 4%, var(--br-glow-mint), transparent 72%),
+    radial-gradient(circle 500px at 92% 6%, var(--br-glow-indigo), transparent 72%),
+    radial-gradient(ellipse 680px 300px at 50% 82%, var(--br-glow-center), transparent 75%);
 }
 
-.saas-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.05);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+.feedback-ambient-glow {
+  background-image:
+    radial-gradient(circle 400px at 12% 35%, var(--br-glow-mint), transparent 72%),
+    radial-gradient(circle 440px at 88% 82%, var(--br-glow-indigo), transparent 72%);
 }
 
-html.dark .saas-card {
-  background-color: #111923;
-  border-color: #1E293B;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+.card-ambient-glow {
+  background-image:
+    radial-gradient(circle 240px at 8% 8%, var(--br-glow-mint), transparent 72%),
+    radial-gradient(circle 260px at 92% 92%, var(--br-glow-indigo), transparent 72%);
 }
 
-@keyframes gradientShift {
-  0%, 100% {
-    background-position: 0% 50%;
+/* Pause decorative CSS animations while theme variables settle */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    background-position: 100% 50%;
-  }
-}
 
-.animate-gradient-x {
-  background-size: 200% 200%;
-  animation: gradientShift 7s ease infinite;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

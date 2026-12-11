@@ -32,7 +32,7 @@ export default function DashboardLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8FC] text-[#0F172A] dark:bg-[#0B1117] dark:text-slate-100 flex transition-colors duration-200">
+    <div className="min-h-screen bg-[#F6F8FC] text-[#0F172A] dark:bg-[#0B1117] dark:text-slate-100 flex transition-colors duration-100">
       <Sidebar
         collapsed={collapsed}
         setCollapsed={setCollapsed}
@@ -41,12 +41,12 @@ export default function DashboardLayout() {
       />
 
       <div
-        className={`flex-1 flex flex-col min-w-0 transition-all duration-200 ${
+        className={`flex-1 flex flex-col min-w-0 transition-[padding] duration-150 ${
           collapsed ? 'lg:pl-[76px]' : 'lg:pl-[252px]'
         }`}
       >
         {/* Mobile Top Bar */}
-        <header className="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] dark:bg-[#0F172A]/95 dark:border-slate-800 px-4 h-14 flex items-center justify-between">
+        <header className="lg:hidden sticky top-0 z-30 bg-white/96 border-b border-[#E2E8F0] dark:bg-[#0F172A]/96 dark:border-slate-800 px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -85,7 +85,7 @@ export default function DashboardLayout() {
                 type="button"
                 disabled={connecting}
                 onClick={handleQuickDemoSignIn}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold shadow-[0_2px_8px_rgba(5,150,105,0.22)] transition-all duration-150 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold shadow-[0_2px_8px_rgba(5,150,105,0.22)] transition-colors duration-100 cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" />
                 {connecting ? 'Connecting...' : 'Sign In with Demo Account'}

@@ -29,7 +29,7 @@ function LandingPage() {
   const [legalModal, setLegalModal] = useState({ open: false, type: 'privacy' });
 
   return (
-    <div className="min-h-screen bg-[#F6F8FC] text-[#0F172A] dark:bg-[#060B10] dark:text-slate-100 flex flex-col transition-colors duration-200">
+    <div className="min-h-screen bg-[var(--br-bg)] text-[var(--br-text)] flex flex-col transition-colors duration-100">
       <Navbar onOpenAuth={(mode) => setAuthModal({ open: true, mode })} />
 
       <main className="flex-1">

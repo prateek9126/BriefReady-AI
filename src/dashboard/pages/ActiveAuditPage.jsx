@@ -125,7 +125,7 @@ function highlightOriginalText(text, confirmedFacts, unclearTerms, focusedId, on
         onMouseEnter={() => onFocus(primary.id)}
         onMouseLeave={() => onFocus(null)}
         onClick={() => onFocus(isFocused ? null : primary.id)}
-        className={`inline px-1.5 py-0.5 rounded font-medium transition-all duration-150 cursor-pointer ${cls}`}
+        className={`inline px-1.5 py-0.5 rounded font-medium transition-colors duration-100 cursor-pointer ${cls}`}
       >
         {slice}
       </button>
@@ -232,7 +232,7 @@ export default function ActiveAuditPage() {
               key={tab.id}
               type="button"
               onClick={() => setDashboardTab(tab.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-100 cursor-pointer ${
                 dashboardTab === tab.id
                   ? 'bg-[#ECFDF5] text-[#059669] border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
                   : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F6F8FC] border border-transparent dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/[0.05]'
@@ -246,7 +246,7 @@ export default function ActiveAuditPage() {
         <button
           type="button"
           onClick={() => setShareOpen(true)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#F6F8FC] text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-150 dark:bg-[#111923] dark:border-slate-800 dark:text-slate-200 dark:hover:bg-slate-800 text-xs font-semibold cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#F6F8FC] text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors duration-100 dark:bg-[#111923] dark:border-slate-800 dark:text-slate-200 dark:hover:bg-slate-800 text-xs font-semibold cursor-pointer"
         >
           <Link2 className="w-3.5 h-3.5 text-[#059669]" />
           <span>Share with Client</span>
@@ -318,25 +318,25 @@ export default function ActiveAuditPage() {
                 <div className="mt-1.5 h-2 w-full rounded-full bg-[#F6F8FC] dark:bg-slate-800 overflow-hidden flex">
                   {metrics.confirmedPct > 0 && (
                     <div
-                      className="h-full bg-[#059669] transition-all duration-200"
+                      className="h-full bg-[#059669] transition-[width] duration-150"
                       style={{ width: `${metrics.confirmedPct}%` }}
                     />
                   )}
                   {metrics.unclearPct > 0 && (
                     <div
-                      className="h-full bg-amber-400 transition-all duration-200"
+                      className="h-full bg-amber-400 transition-[width] duration-150"
                       style={{ width: `${metrics.unclearPct}%` }}
                     />
                   )}
                   {(metrics.assumedPct || 0) > 0 && (
                     <div
-                      className="h-full bg-[#6366F1] transition-all duration-200"
+                      className="h-full bg-[#6366F1] transition-[width] duration-150"
                       style={{ width: `${metrics.assumedPct}%` }}
                     />
                   )}
                   {metrics.missingPct > 0 && (
                     <div
-                      className="h-full bg-rose-500 transition-all duration-200"
+                      className="h-full bg-rose-500 transition-[width] duration-150"
                       style={{ width: `${metrics.missingPct}%` }}
                     />
                   )}
@@ -365,7 +365,7 @@ export default function ActiveAuditPage() {
               <button
                 type="button"
                 onClick={() => toggleLockScope()}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold shadow-[0_2px_10px_-2px_rgba(5,150,105,0.3)] transition-all duration-150 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold shadow-[0_2px_10px_-2px_rgba(5,150,105,0.3)] transition-colors duration-100 cursor-pointer"
               >
                 {activeAudit.locked ? (
                   <Unlock className="w-4 h-4" />
@@ -382,7 +382,7 @@ export default function ActiveAuditPage() {
               <button
                 type="button"
                 onClick={() => setExportOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#F6F8FC] text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800 text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#F6F8FC] text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors duration-100 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800 text-sm font-semibold cursor-pointer"
               >
                 <Download className="w-4 h-4 text-[#64748B] dark:text-slate-400" />
                 <span>Export Brief</span>
@@ -444,7 +444,7 @@ export default function ActiveAuditPage() {
                             onMouseEnter={() => setFocusedId(item.id)}
                             onMouseLeave={() => setFocusedId(null)}
                             onClick={() => setFocusedId(focusedId === item.id ? null : item.id)}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECFDF5] border border-emerald-200 text-xs font-medium text-emerald-900 transition-all duration-150 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-200 cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECFDF5] border border-emerald-200 text-xs font-medium text-emerald-900 transition-colors duration-100 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-200 cursor-pointer ${
                               focusedId === item.id
                                 ? 'ring-2 ring-[#059669]/40'
                                 : 'hover:bg-emerald-100/70 dark:hover:bg-emerald-500/25'
@@ -476,7 +476,7 @@ export default function ActiveAuditPage() {
                             onMouseEnter={() => setFocusedId(item.id)}
                             onMouseLeave={() => setFocusedId(null)}
                             onClick={() => setFocusedId(focusedId === item.id ? null : item.id)}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFBEB] border border-amber-200 text-xs font-medium text-amber-900 transition-all duration-150 dark:bg-amber-500/15 dark:border-amber-500/30 dark:text-amber-200 cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFBEB] border border-amber-200 text-xs font-medium text-amber-900 transition-colors duration-100 dark:bg-amber-500/15 dark:border-amber-500/30 dark:text-amber-200 cursor-pointer ${
                               focusedId === item.id
                                 ? 'ring-2 ring-amber-500/40'
                                 : 'hover:bg-amber-100/70 dark:hover:bg-amber-500/25'
@@ -520,7 +520,7 @@ export default function ActiveAuditPage() {
                           key={fact.id}
                           onMouseEnter={() => setFocusedId(fact.id)}
                           onMouseLeave={() => setFocusedId(null)}
-                          className={`rounded-xl bg-[#ECFDF5] dark:bg-emerald-500/10 border p-4 transition-all duration-150 flex flex-wrap items-center justify-between gap-3 ${
+                          className={`rounded-xl bg-[#ECFDF5] dark:bg-emerald-500/10 border p-4 transition-colors duration-100 flex flex-wrap items-center justify-between gap-3 ${
                             focusedId === fact.id
                               ? 'border-[#059669] shadow-xs dark:border-emerald-400'
                               : 'border-emerald-200/80 dark:border-emerald-500/25'
@@ -608,7 +608,7 @@ export default function ActiveAuditPage() {
                           key={term.id}
                           onMouseEnter={() => setFocusedId(term.id)}
                           onMouseLeave={() => setFocusedId(null)}
-                          className={`rounded-xl border p-4 transition-all duration-150 flex flex-wrap items-center justify-between gap-3 ${
+                          className={`rounded-xl border p-4 transition-colors duration-100 flex flex-wrap items-center justify-between gap-3 ${
                             isResolved
                               ? 'bg-[#ECFDF5] border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/25'
                               : focusedId === term.id
@@ -686,7 +686,7 @@ export default function ActiveAuditPage() {
                       return (
                         <div
                           key={item.id}
-                          className={`rounded-xl border p-4 transition-all duration-150 flex flex-wrap items-center justify-between gap-3 ${
+                          className={`rounded-xl border p-4 transition-colors duration-100 flex flex-wrap items-center justify-between gap-3 ${
                             isConfirmed
                               ? 'bg-[#ECFDF5] border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/25'
                               : isMl
@@ -763,7 +763,7 @@ export default function ActiveAuditPage() {
       {evidenceModal && (
         <div
           onClick={() => setEvidenceModal(null)}
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -797,7 +797,7 @@ export default function ActiveAuditPage() {
       {editModal && (
         <div
           onClick={() => setEditModal(null)}
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -810,7 +810,7 @@ export default function ActiveAuditPage() {
               type="text"
               value={editValue}
               onChange={(e) => setEditValue(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
             />
             <div className="flex justify-end gap-2">
               <button
@@ -839,7 +839,7 @@ export default function ActiveAuditPage() {
       {resolveModal && (
         <div
           onClick={() => setResolveModal(null)}
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -874,7 +874,7 @@ export default function ActiveAuditPage() {
                   value={resolveQuote}
                   onChange={(e) => setResolveQuote(e.target.value)}
                   placeholder='e.g. "Client confirmed Stripe in USD on Vercel"'
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                 />
               </div>
 
@@ -887,7 +887,7 @@ export default function ActiveAuditPage() {
                   value={resolveApproval}
                   onChange={(e) => setResolveApproval(e.target.value)}
                   placeholder="e.g. Approved by client via WhatsApp on Dec 12"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                 />
               </div>
 

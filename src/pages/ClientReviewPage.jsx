@@ -92,7 +92,7 @@ export default function ClientReviewPage() {
   const mlAssumptions = (brief.missingDecisions || []).filter((m) => m.status === 'ml-assumed');
 
   return (
-    <div className="min-h-screen bg-[#F6F8FC] text-[#0F172A] dark:bg-[#0B1117] dark:text-slate-100 py-8 px-4 sm:px-6 transition-colors duration-200">
+    <div className="min-h-screen bg-[#F6F8FC] text-[#0F172A] dark:bg-[#0B1117] dark:text-slate-100 py-8 px-4 sm:px-6 transition-colors duration-100">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Header */}
         <div className="bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-wrap items-center justify-between gap-4">

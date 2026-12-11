@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Moon, Settings, Sun } from 'lucide-react';
 import IntegrationsPage from './IntegrationsPage';
 import { useWorkspace } from '../context/useWorkspace';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 
 export default function SettingsPage() {
   const { currentUser, updateProfile, uiPrefs, updateUiPrefs, notify } = useWorkspace();
@@ -32,7 +32,7 @@ export default function SettingsPage() {
             key={tab.id}
             type="button"
             onClick={() => setSettingsTab(tab.id)}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-100 cursor-pointer ${
               settingsTab === tab.id
                 ? 'bg-[#ECFDF5] text-[#059669] border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
                 : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F6F8FC] border border-transparent dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/[0.05]'
@@ -68,7 +68,7 @@ export default function SettingsPage() {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-xs text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-xs text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                 />
               </div>
               <div>
@@ -79,7 +79,7 @@ export default function SettingsPage() {
                   type="text"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-xs text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-xs text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                 />
               </div>
             </div>
@@ -99,7 +99,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => setTheme('light')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-100 cursor-pointer ${
                     theme === 'light'
                       ? 'bg-white text-[#059669] shadow-2xs border border-[#E2E8F0]'
                       : 'text-[#64748B] hover:text-[#0F172A] dark:text-slate-400 border border-transparent'
@@ -111,7 +111,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => setTheme('dark')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-100 cursor-pointer ${
                     theme === 'dark'
                       ? 'bg-[#1E293B] text-white shadow-2xs border border-slate-700'
                       : 'text-[#64748B] hover:text-[#0F172A] dark:text-slate-400 border border-transparent'
@@ -174,7 +174,7 @@ export default function SettingsPage() {
               <button
                 type="button"
                 onClick={handleSave}
-                className="px-5 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold shadow-[0_2px_8px_rgba(5,150,105,0.22)] transition-all duration-150 cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold shadow-[0_2px_8px_rgba(5,150,105,0.22)] transition-colors duration-100 cursor-pointer"
               >
                 Save Settings
               </button>

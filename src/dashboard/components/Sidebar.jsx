@@ -65,12 +65,12 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-40 lg:hidden"
+          className="fixed inset-0 bg-slate-900/40 z-40 lg:hidden"
         />
       )}
 
       <aside
-        className={`fixed top-0 left-0 bottom-0 z-50 bg-white border-r border-[#E2E8F0] dark:bg-[#0F172A] dark:border-slate-800 flex flex-col justify-between transition-all duration-200 ${
+        className={`fixed top-0 left-0 bottom-0 z-50 bg-white border-r border-[#E2E8F0] dark:bg-[#0F172A] dark:border-slate-800 flex flex-col justify-between transition-[width,transform,background-color,border-color] duration-150 ${
           collapsed ? 'w-[76px]' : 'w-[248px]'
         } ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
@@ -123,7 +123,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
               setMobileOpen(false);
               navigate('/dashboard/new-audit');
             }}
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm shadow-[0_2px_10px_-2px_rgba(5,150,105,0.35)] transition-all duration-150 mb-6 cursor-pointer whitespace-nowrap"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm shadow-[0_2px_10px_-2px_rgba(5,150,105,0.35)] transition-colors duration-100 mb-6 cursor-pointer whitespace-nowrap"
           >
             <Plus className="w-4 h-4 shrink-0" />
             {!collapsed && <span>New Project</span>}
@@ -142,7 +142,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
                   className={({ isActive }) =>
                     `flex items-center ${
                       collapsed ? 'justify-center px-2' : 'gap-3 px-3.5'
-                    } py-2.5 rounded-xl text-sm transition-all duration-150 whitespace-nowrap ${
+                    } py-2.5 rounded-xl text-sm transition-colors duration-100 whitespace-nowrap ${
                       isActive
                         ? 'bg-[#ECFDF5] text-[#059669] font-semibold border border-emerald-200/80 shadow-2xs dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
                         : 'text-[#64748B] font-medium hover:bg-[#F6F8FC] hover:text-[#0F172A] border border-transparent dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-white'
@@ -177,7 +177,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
               className={({ isActive }) =>
                 `flex-1 flex items-center ${
                   collapsed ? 'justify-center px-2 w-full' : 'gap-3 px-3.5'
-                } py-2 rounded-xl text-sm transition-all duration-150 whitespace-nowrap ${
+                } py-2 rounded-xl text-sm transition-colors duration-100 whitespace-nowrap ${
                   isActive
                     ? 'bg-[#ECFDF5] text-[#059669] font-semibold border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
                     : 'text-[#64748B] font-medium hover:bg-[#F6F8FC] hover:text-[#0F172A] border border-transparent dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-white'

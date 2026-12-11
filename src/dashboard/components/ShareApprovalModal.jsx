@@ -64,7 +64,7 @@ export default function ShareApprovalModal({ open, onClose, project, currentUser
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-[95] bg-slate-900/60 flex items-center justify-center p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}

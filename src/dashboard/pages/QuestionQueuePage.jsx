@@ -66,7 +66,7 @@ export default function QuestionQueuePage() {
             <button
               type="button"
               onClick={() => setChannel('chat')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-100 cursor-pointer ${
                 channel === 'chat'
                   ? 'bg-[#ECFDF5] text-[#059669] border border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30'
                   : 'text-[#64748B] hover:text-[#0F172A] dark:text-slate-400 border border-transparent'
@@ -77,7 +77,7 @@ export default function QuestionQueuePage() {
             <button
               type="button"
               onClick={() => setChannel('email')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-100 cursor-pointer ${
                 channel === 'email'
                   ? 'bg-[#ECFDF5] text-[#059669] border border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30'
                   : 'text-[#64748B] hover:text-[#0F172A] dark:text-slate-400 border border-transparent'
@@ -90,7 +90,7 @@ export default function QuestionQueuePage() {
           <button
             type="button"
             onClick={copyAllPending}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold shadow-[0_2px_8px_rgba(5,150,105,0.22)] transition-all duration-150 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold shadow-[0_2px_8px_rgba(5,150,105,0.22)] transition-colors duration-100 cursor-pointer"
           >
             <Copy className="w-3.5 h-3.5" />
             Copy All Questions ({pendingList.length})
@@ -112,7 +112,7 @@ export default function QuestionQueuePage() {
             key={tab.key}
             type="button"
             onClick={() => setFilter(tab.key)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors duration-100 cursor-pointer ${
               filter === tab.key
                 ? 'bg-[#ECFDF5] text-[#059669] border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40'
                 : 'bg-white text-[#64748B] border-[#E2E8F0] hover:bg-[#F6F8FC] hover:text-[#0F172A] dark:bg-[#111923] dark:text-slate-400 dark:border-slate-800'
@@ -181,7 +181,7 @@ export default function QuestionQueuePage() {
                     type="button"
                     disabled={isResolved}
                     onClick={() => setResponses((prev) => ({ ...prev, [q.id]: opt }))}
-                    className={`px-3 py-1 rounded-lg border text-xs font-medium transition-all duration-150 cursor-pointer ${
+                    className={`px-3 py-1 rounded-lg border text-xs font-medium transition-colors duration-100 cursor-pointer ${
                       responses[q.id] === opt
                         ? 'bg-[#EEF2FF] border-[#6366F1]/50 text-[#4338CA] dark:bg-indigo-500/20 dark:text-indigo-200'
                         : 'bg-white border-[#E2E8F0] text-[#64748B] hover:bg-[#F6F8FC] hover:text-[#0F172A] dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300'
@@ -211,7 +211,7 @@ export default function QuestionQueuePage() {
                         setResponses((prev) => ({ ...prev, [q.id]: e.target.value }))
                       }
                       placeholder="Record client response or select an option above..."
-                      className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-xs text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+                      className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-xs text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                     />
                   </div>
                   <button

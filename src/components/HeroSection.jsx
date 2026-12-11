@@ -52,15 +52,12 @@ export default function HeroSection({ onStartAudit, onWatchDemo }) {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-[#F6F8FC] to-[#F6F8FC] dark:bg-[#060B10] dark:from-[#060B10] dark:via-[#060B10] dark:to-[#060B10] pt-12 sm:pt-16 pb-20 sm:pb-24 transition-colors duration-200"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-[#F6F8FC] to-[#F6F8FC] dark:from-[#060B10] dark:via-[#060B10] dark:to-[#060B10] pt-12 sm:pt-16 pb-20 sm:pb-24 transition-colors duration-100"
     >
-      {/* Background Atmospheres: Very faint grid + Subtle Mint & Lavender washes */}
+      {/* Background Atmospheres: Very faint grid + Zero-blur CSS radial ambient washes */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="hero-grid-pattern absolute inset-0" />
-        <div className="absolute -top-32 -left-32 w-[560px] h-[520px] rounded-full bg-emerald-200/35 blur-[110px] dark:bg-emerald-500/20 dark:blur-[125px]" />
-        <div className="absolute -top-24 -right-32 w-[580px] h-[520px] rounded-full bg-indigo-200/35 blur-[115px] dark:bg-indigo-600/20 dark:blur-[135px]" />
-        <div className="hidden dark:block absolute top-36 right-1/4 w-[420px] h-[420px] rounded-full bg-purple-600/14 blur-[120px]" />
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[820px] h-[320px] rounded-full bg-gradient-to-r from-emerald-100/50 via-teal-50/30 to-indigo-100/50 blur-[95px] dark:from-emerald-500/18 dark:via-teal-500/10 dark:to-purple-500/20 dark:blur-[110px]" />
+        <div className="hero-ambient-glow absolute inset-0" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -82,7 +79,7 @@ export default function HeroSection({ onStartAudit, onWatchDemo }) {
 
           <p className="mt-4 font-display text-xl sm:text-2xl lg:text-[28px] font-bold tracking-tight text-[#0F172A] dark:text-slate-100 leading-snug">
             From Messy Client Chats to{' '}
-            <span className="animate-gradient-x bg-gradient-to-r from-[#059669] via-teal-600 to-[#6366F1] dark:from-emerald-400 dark:via-cyan-300 dark:to-purple-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#059669] via-teal-600 to-[#6366F1] dark:from-emerald-400 dark:via-cyan-300 dark:to-purple-400 bg-clip-text text-transparent">
               Grounded, Actionable Briefs.
             </span>
           </p>
@@ -98,7 +95,7 @@ export default function HeroSection({ onStartAudit, onWatchDemo }) {
             <button
               type="button"
               onClick={onStartAudit}
-              className="inline-flex items-center gap-2.5 px-6.5 py-3.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm sm:text-base shadow-[0_8px_22px_-4px_rgba(5,150,105,0.38)] hover:shadow-[0_12px_28px_-4px_rgba(5,150,105,0.45)] hover:-translate-y-0.5 transition-all duration-150 dark:bg-gradient-to-r dark:from-emerald-500 dark:to-teal-500 dark:text-[#051B14] dark:shadow-[0_14px_34px_rgba(16,185,129,0.34)] cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-6.5 py-3.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm sm:text-base shadow-[0_8px_22px_-4px_rgba(5,150,105,0.38)] transition-colors duration-100 dark:bg-gradient-to-r dark:from-emerald-500 dark:to-teal-500 dark:text-[#051B14] dark:shadow-[0_14px_34px_rgba(16,185,129,0.34)] cursor-pointer"
             >
               <span>Start Free Audit</span>
               <ArrowRight className="w-4 h-4" />
@@ -107,7 +104,7 @@ export default function HeroSection({ onStartAudit, onWatchDemo }) {
             <button
               type="button"
               onClick={onWatchDemo}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-slate-300 text-[#0F172A] font-semibold text-sm sm:text-base shadow-[0_2px_10px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 transition-all duration-150 dark:bg-white/[0.06] dark:hover:bg-white/[0.11] dark:border-white/15 dark:text-white cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-slate-300 text-[#0F172A] font-semibold text-sm sm:text-base shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition-colors duration-100 dark:bg-white/[0.06] dark:hover:bg-white/[0.11] dark:border-white/15 dark:text-white cursor-pointer"
             >
               <span>Watch 2-Min Demo</span>
               <Play className="w-4 h-4 text-[#6366F1] dark:text-white fill-current" />
@@ -127,10 +124,10 @@ export default function HeroSection({ onStartAudit, onWatchDemo }) {
           transition={{ duration: 0.55, delay: 0.12, ease: 'easeOut' }}
           className="relative max-w-5xl mx-auto mt-10 sm:mt-14"
         >
-          {/* Floating Left Card */}
-          <div className="hidden lg:flex items-center gap-3 absolute -left-8 bottom-14 z-20 px-4 py-3 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] shadow-[0_14px_34px_-8px_rgba(15,23,42,0.12)] dark:bg-[#0D1820]/90 dark:border-emerald-400/25 dark:shadow-[0_22px_45px_rgba(0,0,0,0.65)] transition-transform duration-200 hover:-translate-y-0.5">
-            <div className="w-9 h-9 rounded-xl bg-[#ECFDF5] border border-emerald-200 flex items-center justify-center text-[#059669] dark:bg-emerald-500/20 dark:border-emerald-400/30 dark:text-emerald-300">
-              <CheckCircle2 className="w-5 h-5" />
+          {/* Floating Left Card (Bottom Bezel Edge — zero content overlap) */}
+          <div className="hidden lg:flex items-center gap-3 absolute left-6 -bottom-7 z-20 px-4 py-2.5 rounded-2xl bg-white border border-[#E2E8F0] shadow-[0_14px_34px_-8px_rgba(15,23,42,0.12)] dark:bg-[#0D1820] dark:border-emerald-400/25 dark:shadow-[0_22px_45px_rgba(0,0,0,0.65)] transition-colors duration-100">
+            <div className="w-8 h-8 rounded-xl bg-[#ECFDF5] border border-emerald-200 flex items-center justify-center text-[#059669] dark:bg-emerald-500/20 dark:border-emerald-400/30 dark:text-emerald-300">
+              <CheckCircle2 className="w-4.5 h-4.5" />
             </div>
             <div>
               <div className="text-xs font-semibold text-[#0F172A] dark:text-white">
@@ -142,9 +139,9 @@ export default function HeroSection({ onStartAudit, onWatchDemo }) {
             </div>
           </div>
 
-          {/* Floating Right Card */}
-          <div className="hidden lg:flex items-center gap-3 absolute -right-8 top-20 z-20 px-4 py-3 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] shadow-[0_14px_34px_-8px_rgba(15,23,42,0.12)] dark:bg-[#0D1820]/90 dark:border-purple-400/30 dark:shadow-[0_22px_45px_rgba(0,0,0,0.65)] transition-transform duration-200 hover:-translate-y-0.5">
-            <div className="w-9 h-9 rounded-xl bg-[#EEF2FF] border border-indigo-200 flex items-center justify-center text-[#6366F1] dark:bg-purple-500/20 dark:border-purple-400/30 dark:text-purple-300">
+          {/* Floating Right Card (Top Bezel Edge — zero content overlap) */}
+          <div className="hidden lg:flex items-center gap-3 absolute right-6 -top-6 z-20 px-4 py-2.5 rounded-2xl bg-white border border-[#E2E8F0] shadow-[0_14px_34px_-8px_rgba(15,23,42,0.12)] dark:bg-[#0D1820] dark:border-purple-400/30 dark:shadow-[0_22px_45px_rgba(0,0,0,0.65)] transition-colors duration-100">
+            <div className="w-8 h-8 rounded-xl bg-[#EEF2FF] border border-indigo-200 flex items-center justify-center text-[#6366F1] dark:bg-purple-500/20 dark:border-purple-400/30 dark:text-purple-300">
               <Lock className="w-4 h-4" />
             </div>
             <div>
@@ -178,7 +175,7 @@ export default function HeroSection({ onStartAudit, onWatchDemo }) {
                     <button
                       type="button"
                       onClick={() => setScreenMode('audit')}
-                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all duration-150 cursor-pointer ${
+                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors duration-100 cursor-pointer ${
                         screenMode === 'audit'
                           ? 'bg-[#ECFDF5] text-[#059669] border border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-400/30'
                           : 'text-[#64748B] hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-white border border-transparent'
@@ -189,7 +186,7 @@ export default function HeroSection({ onStartAudit, onWatchDemo }) {
                     <button
                       type="button"
                       onClick={() => setScreenMode('workspace')}
-                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all duration-150 cursor-pointer ${
+                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors duration-100 cursor-pointer ${
                         screenMode === 'workspace'
                           ? 'bg-[#EEF2FF] text-[#6366F1] border border-indigo-200 dark:bg-indigo-500/25 dark:text-indigo-200 dark:border-indigo-400/30'
                           : 'text-[#64748B] hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-white border border-transparent'
@@ -302,7 +299,7 @@ export default function HeroSection({ onStartAudit, onWatchDemo }) {
                             type="button"
                             onMouseEnter={() => setFocusedId(item.id)}
                             onMouseLeave={() => setFocusedId(null)}
-                            className={`text-[11px] font-medium px-2.5 py-1 rounded-full border transition-all duration-150 cursor-pointer ${
+                            className={`text-[11px] font-medium px-2.5 py-1 rounded-full border transition-colors duration-100 cursor-pointer ${
                               item.color === 'emerald'
                                 ? 'bg-[#ECFDF5] border-emerald-200 text-emerald-800 dark:bg-emerald-500/12 dark:border-emerald-400/30 dark:text-emerald-300'
                                 : 'bg-[#FFFBEB] border-amber-200 text-amber-800 dark:bg-amber-500/12 dark:border-amber-400/30 dark:text-amber-300'
@@ -337,7 +334,7 @@ export default function HeroSection({ onStartAudit, onWatchDemo }) {
                             key={item.id}
                             onMouseEnter={() => setFocusedId(item.id)}
                             onMouseLeave={() => setFocusedId(null)}
-                            className={`flex items-center justify-between px-3 py-2 rounded-xl bg-[#ECFDF5] dark:bg-emerald-500/10 border transition-all duration-150 ${
+                            className={`flex items-center justify-between px-3 py-2 rounded-xl bg-[#ECFDF5] dark:bg-emerald-500/10 border transition-colors duration-100 ${
                               focusedId === item.id
                                 ? 'border-[#059669] shadow-xs dark:border-emerald-400'
                                 : 'border-emerald-200/80 dark:border-emerald-500/25'
@@ -371,7 +368,7 @@ export default function HeroSection({ onStartAudit, onWatchDemo }) {
                               key={item.id}
                               onMouseEnter={() => setFocusedId(item.id)}
                               onMouseLeave={() => setFocusedId(null)}
-                              className={`p-2 rounded-xl bg-[#FFFBEB] dark:bg-amber-500/10 border text-[11px] transition-all duration-150 ${
+                              className={`p-2 rounded-xl bg-[#FFFBEB] dark:bg-amber-500/10 border text-[11px] transition-colors duration-100 ${
                                 focusedId === item.id
                                   ? 'border-amber-400'
                                   : 'border-amber-200/80 dark:border-amber-500/25'

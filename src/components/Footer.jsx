@@ -11,7 +11,7 @@ export default function Footer({ onOpenLegal }) {
   };
 
   return (
-    <footer className="bg-white border-t border-[#E2E8F0] pt-14 pb-10 dark:bg-[#05090D] dark:border-white/[0.08] transition-colors duration-200">
+    <footer className="bg-white border-t border-[#E2E8F0] pt-14 pb-10 dark:bg-[#05090D] dark:border-white/[0.08] transition-colors duration-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-10 pb-12 border-b border-[#E2E8F0] dark:border-white/[0.08]">
           {/* Brand & Description */}
@@ -116,7 +116,7 @@ export default function Footer({ onOpenLegal }) {
           <a
             href="#home"
             onClick={(e) => scrollTo(e, '#home')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F6F8FC] border border-[#E2E8F0] text-[#0F172A] hover:border-emerald-300 hover:bg-[#ECFDF5] hover:text-[#059669] dark:bg-white/[0.05] dark:border-white/10 dark:text-slate-200 dark:hover:border-emerald-400/40 dark:hover:text-emerald-200 transition-all duration-150"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F6F8FC] border border-[#E2E8F0] text-[#0F172A] hover:border-emerald-300 hover:bg-[#ECFDF5] hover:text-[#059669] dark:bg-white/[0.05] dark:border-white/10 dark:text-slate-200 dark:hover:border-emerald-400/40 dark:hover:text-emerald-200 transition-colors duration-100"
           >
             <ArrowUp className="w-3.5 h-3.5" />
             <span>Back to Top</span>

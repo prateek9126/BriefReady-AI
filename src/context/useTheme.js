@@ -1,4 +1,4 @@
-import { createContext } from 'react';
+import { createContext, useContext } from 'react';
 
 export const ThemeContext = createContext({
   theme: 'light',
@@ -6,3 +6,7 @@ export const ThemeContext = createContext({
   toggleTheme: () => {},
   setTheme: () => {},
 });
+
+export function useTheme() {
+  return useContext(ThemeContext);
+}

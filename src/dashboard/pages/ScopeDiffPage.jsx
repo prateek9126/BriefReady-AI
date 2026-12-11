@@ -154,7 +154,7 @@ export default function ScopeDiffPage() {
           <button
             type="button"
             onClick={() => handleLockNewVersion(false)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold shadow-[0_2px_8px_rgba(5,150,105,0.22)] transition-all duration-150 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold shadow-[0_2px_8px_rgba(5,150,105,0.22)] transition-colors duration-100 cursor-pointer"
           >
             <Lock className="w-3.5 h-3.5" />
             Lock Next Minor Version
@@ -195,14 +195,14 @@ export default function ScopeDiffPage() {
           rows={3}
           value={followUpText}
           onChange={(e) => setFollowUpText(e.target.value)}
-          className="w-full p-3.5 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-xs text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+          className="w-full p-3.5 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-xs text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
         />
 
         <div className="flex justify-end">
           <button
             type="button"
             onClick={handleRunDiff}
-            className="px-5 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold shadow-[0_2px_8px_rgba(5,150,105,0.22)] transition-all duration-150 cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold shadow-[0_2px_8px_rgba(5,150,105,0.22)] transition-colors duration-100 cursor-pointer"
           >
             Detect Scope Creep &amp; Run Impact Analysis →
           </button>

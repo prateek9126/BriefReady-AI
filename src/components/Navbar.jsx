@@ -41,10 +41,10 @@ export default function Navbar({ onOpenAuth }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-200 backdrop-blur-xl border-b ${
+      className={`sticky top-0 z-50 transition-colors duration-100 backdrop-blur-sm border-b ${
         scrolled
-          ? 'bg-white/95 border-[#E2E8F0] shadow-[0_4px_20px_-6px_rgba(15,23,42,0.08)] dark:bg-[#060B10]/90 dark:border-white/10 dark:shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
-          : 'bg-white/85 border-[#E2E8F0]/80 dark:bg-[#060B10]/60 dark:border-white/[0.06]'
+          ? 'bg-white/96 border-[#E2E8F0] shadow-[0_4px_20px_-6px_rgba(15,23,42,0.08)] dark:bg-[#060B10]/96 dark:border-white/10 dark:shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
+          : 'bg-white/92 border-[#E2E8F0]/80 dark:bg-[#060B10]/85 dark:border-white/[0.06]'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-17 flex items-center justify-between gap-4">
@@ -96,7 +96,7 @@ export default function Navbar({ onOpenAuth }) {
           <button
             type="button"
             onClick={() => onOpenAuth('signup')}
-            className="px-4.5 py-2 text-sm font-semibold rounded-xl bg-[#059669] hover:bg-[#047857] text-white shadow-[0_2px_10px_-2px_rgba(5,150,105,0.35)] hover:shadow-[0_6px_16px_-4px_rgba(5,150,105,0.4)] transition-all duration-150 dark:bg-white dark:text-[#071015] dark:hover:bg-emerald-50 dark:shadow-[0_6px_22px_rgba(255,255,255,0.16)] cursor-pointer"
+            className="px-4.5 py-2 text-sm font-semibold rounded-xl bg-[#059669] hover:bg-[#047857] text-white shadow-[0_2px_10px_-2px_rgba(5,150,105,0.35)] transition-colors duration-100 dark:bg-white dark:text-[#071015] dark:hover:bg-emerald-50 dark:shadow-[0_6px_22px_rgba(255,255,255,0.16)] cursor-pointer"
           >
             Get Started Free
           </button>
@@ -123,7 +123,7 @@ export default function Navbar({ onOpenAuth }) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.18 }}
-            className="lg:hidden overflow-hidden bg-white/98 border-t border-[#E2E8F0] backdrop-blur-xl dark:bg-[#081016]/95 dark:border-white/10"
+            className="lg:hidden overflow-hidden bg-white/98 border-t border-[#E2E8F0] backdrop-blur-sm dark:bg-[#081016]/96 dark:border-white/10"
           >
             <div className="px-4 py-4 flex flex-col gap-1.5">
               {NAV_LINKS.map((item) => (

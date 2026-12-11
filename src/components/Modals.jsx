@@ -13,7 +13,7 @@ function ModalShell({ open, onClose, title, maxWidth = 'max-w-lg', children }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] bg-slate-900/45 dark:bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[100] bg-slate-900/50 dark:bg-black/75 flex items-center justify-center p-4"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: 10 }}
@@ -124,7 +124,7 @@ export function AuthModal({ mode, open, onClose, onEnterDashboard }) {
             onChange={(e) => setName(e.target.value)}
             placeholder="Your Full Name"
             required
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-white/[0.04] dark:border-white/15 dark:text-white dark:placeholder-slate-500 dark:focus:border-emerald-400"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-white/[0.04] dark:border-white/15 dark:text-white dark:placeholder-slate-500 dark:focus:border-emerald-400"
           />
         )}
         <input
@@ -133,7 +133,7 @@ export function AuthModal({ mode, open, onClose, onEnterDashboard }) {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@agency.com"
           required
-          className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-white/[0.04] dark:border-white/15 dark:text-white dark:placeholder-slate-500 dark:focus:border-emerald-400"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-white/[0.04] dark:border-white/15 dark:text-white dark:placeholder-slate-500 dark:focus:border-emerald-400"
         />
         <input
           type="password"
@@ -142,7 +142,7 @@ export function AuthModal({ mode, open, onClose, onEnterDashboard }) {
           placeholder="Password (min 6 characters)"
           required
           minLength={6}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-white/[0.04] dark:border-white/15 dark:text-white dark:placeholder-slate-500 dark:focus:border-emerald-400"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-white/[0.04] dark:border-white/15 dark:text-white dark:placeholder-slate-500 dark:focus:border-emerald-400"
         />
 
         {error && (
@@ -161,7 +161,7 @@ export function AuthModal({ mode, open, onClose, onEnterDashboard }) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm shadow-[0_4px_14px_-2px_rgba(5,150,105,0.3)] transition-all duration-150 cursor-pointer"
+          className="w-full py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm shadow-[0_4px_14px_-2px_rgba(5,150,105,0.3)] transition-colors duration-100 cursor-pointer"
         >
           {loading
             ? 'Authenticating...'
@@ -289,7 +289,7 @@ export function DemoModal({ open, onClose, onLaunchAudit }) {
         {/* Progress Bar */}
         <div className="h-1.5 w-full rounded-full bg-[#E2E8F0] dark:bg-white/10 overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-[#059669] to-[#6366F1] transition-all duration-200"
+            className="h-full bg-gradient-to-r from-[#059669] to-[#6366F1] transition-[width] duration-150"
             style={{ width: `${((stepIdx + 1) / DEMO_STEPS.length) * 100}%` }}
           />
         </div>
@@ -319,7 +319,7 @@ export function DemoModal({ open, onClose, onLaunchAudit }) {
               type="button"
               onClick={() => setStepIdx(idx)}
               aria-label={`Demo step ${s.step}`}
-              className={`h-2 rounded-full transition-all duration-150 cursor-pointer ${
+              className={`h-2 rounded-full transition-[width,background-color] duration-150 cursor-pointer ${
                 idx === stepIdx
                   ? 'w-7 bg-[#059669] dark:bg-emerald-400'
                   : 'w-2 bg-slate-300 hover:bg-slate-400 dark:bg-slate-600 dark:hover:bg-slate-400'

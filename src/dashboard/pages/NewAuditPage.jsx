@@ -172,7 +172,7 @@ export default function NewAuditPage() {
               value={projectName}
               onChange={(e) => setProjectName(e.target.value)}
               placeholder="e.g. E-Commerce Web Portal"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
             />
           </div>
 
@@ -189,7 +189,7 @@ export default function NewAuditPage() {
               value={clientName}
               onChange={(e) => setClientName(e.target.value)}
               placeholder="e.g. Northwind Retail Co."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
             />
           </div>
 
@@ -204,7 +204,7 @@ export default function NewAuditPage() {
               id="projectCategory"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
             >
               {PROJECT_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -226,7 +226,7 @@ export default function NewAuditPage() {
                 key={ch}
                 type="button"
                 onClick={() => setSource(ch)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors duration-100 cursor-pointer ${
                   source === ch
                     ? 'bg-[#ECFDF5] text-[#059669] border-emerald-300 shadow-2xs dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40'
                     : 'bg-white text-[#64748B] border-[#E2E8F0] hover:bg-[#F6F8FC] hover:text-[#0F172A] dark:bg-slate-900 dark:text-slate-400 dark:border-slate-700'
@@ -275,7 +275,7 @@ export default function NewAuditPage() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Paste raw WhatsApp chats, Slack threads, email chains, or call notes here..."
-            className="w-full p-4 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-sm text-[#0F172A] placeholder-[#64748B] leading-relaxed focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+            className="w-full p-4 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-sm text-[#0F172A] placeholder-[#64748B] leading-relaxed focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
           />
 
           <div className="mt-2 flex items-center justify-between text-xs text-[#64748B] dark:text-slate-400">
@@ -313,7 +313,7 @@ export default function NewAuditPage() {
           <button
             type="submit"
             disabled={analyzing}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold shadow-[0_4px_14px_-2px_rgba(5,150,105,0.3)] transition-all duration-150 disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold shadow-[0_4px_14px_-2px_rgba(5,150,105,0.3)] transition-colors duration-100 disabled:opacity-60 cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
             <span>{analyzing ? 'Analyzing Requirements...' : 'Analyze Requirements'}</span>

@@ -24,7 +24,7 @@ export default function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="relative py-20 sm:py-24 bg-white border-t border-[#E2E8F0] dark:bg-gradient-to-b dark:from-[#060B10] dark:via-[#091218] dark:to-[#060B10] dark:border-white/[0.06] overflow-hidden transition-colors duration-200"
+      className="relative py-20 sm:py-24 bg-white border-t border-[#E2E8F0] dark:bg-[#070D13] dark:border-white/[0.06] overflow-hidden transition-colors duration-100"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -66,7 +66,7 @@ export default function HowItWorksSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.35, delay: idx * 0.06 }}
-                    className="relative flex lg:flex-col items-start lg:items-center gap-4 lg:gap-3 lg:text-center p-5 lg:p-4 rounded-2xl bg-[#F6F8FC] hover:bg-white border border-[#E2E8F0] hover:border-emerald-300 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:shadow-[0_10px_24px_-8px_rgba(15,23,42,0.08)] hover:-translate-y-0.5 transition-all duration-150 dark:bg-[#0B141C]/90 dark:border-white/10 dark:hover:border-emerald-400/40 h-full"
+                    className="relative flex lg:flex-col items-start lg:items-center gap-4 lg:gap-3 lg:text-center p-5 lg:p-4 rounded-2xl bg-[#F6F8FC] hover:bg-white border border-[#E2E8F0] hover:border-emerald-300 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors duration-100 dark:bg-[#0B141C] dark:border-white/10 dark:hover:border-emerald-400/40 h-full"
                   >
                     {/* Step Icon Circle */}
                     <div className="relative z-10 shrink-0 w-12 h-12 rounded-2xl bg-[#ECFDF5] border border-emerald-200 flex items-center justify-center text-[#059669] dark:bg-gradient-to-br dark:from-emerald-500/20 dark:to-purple-500/20 dark:border-emerald-400/40 dark:text-emerald-300">

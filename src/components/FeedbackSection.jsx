@@ -12,10 +12,8 @@ import {
 } from 'lucide-react';
 import { SAMPLE_REVIEWS } from '../data/landingData';
 import { reviewsApi } from '../services/api';
-import { useTheme } from '../context/ThemeContext';
 
 export default function FeedbackSection() {
-  const { isDark } = useTheme();
   const [reviews, setReviews] = useState(SAMPLE_REVIEWS);
   const [activeIndex, setActiveIndex] = useState(0);
   const [rating, setRating] = useState(5);
@@ -97,12 +95,12 @@ export default function FeedbackSection() {
   return (
     <section
       id="reviews"
-      className="relative py-20 sm:py-24 bg-[#F6F8FC] border-t border-[#E2E8F0] dark:bg-gradient-to-b dark:from-[#060B10] dark:via-[#09131B] dark:to-[#060B10] dark:border-white/[0.06] overflow-hidden transition-colors duration-200"
+      className="relative py-20 sm:py-24 bg-[#F6F8FC] border-t border-[#E2E8F0] dark:bg-[#060B10] dark:border-white/[0.06] overflow-hidden transition-colors duration-100"
     >
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute top-1/3 left-0 w-[420px] h-[420px] rounded-full bg-emerald-200/25 blur-[110px] dark:bg-emerald-500/10 dark:blur-[130px]" />
-        <div className="absolute bottom-10 right-0 w-[460px] h-[440px] rounded-full bg-indigo-200/25 blur-[115px] dark:bg-purple-600/15 dark:blur-[135px]" />
-      </div>
+      <div
+        className="pointer-events-none absolute inset-0 feedback-ambient-glow"
+        aria-hidden="true"
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         {/* LEFT SIDE (50%): Heading, Carousel & Feedback Form */}
@@ -127,7 +125,7 @@ export default function FeedbackSection() {
           </div>
 
           {/* Review Carousel */}
-          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-6px_rgba(15,23,42,0.06)] dark:bg-[#0B151D]/90 dark:border-white/10 dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-6px_rgba(15,23,42,0.06)] dark:bg-[#0B151D] dark:border-white/10 dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-colors duration-100">
             <div className="flex items-center justify-between gap-2 mb-3">
               <span
                 className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
@@ -144,7 +142,7 @@ export default function FeedbackSection() {
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous review"
-                  className="p-1.5 rounded-lg bg-[#F6F8FC] border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 transition-colors duration-150 dark:bg-white/[0.05] dark:border-white/10 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/10 cursor-pointer"
+                  className="p-1.5 rounded-lg bg-[#F6F8FC] border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 transition-colors duration-100 dark:bg-white/[0.05] dark:border-white/10 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/10 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -152,7 +150,7 @@ export default function FeedbackSection() {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next review"
-                  className="p-1.5 rounded-lg bg-[#F6F8FC] border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 transition-colors duration-150 dark:bg-white/[0.05] dark:border-white/10 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/10 cursor-pointer"
+                  className="p-1.5 rounded-lg bg-[#F6F8FC] border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 transition-colors duration-100 dark:bg-white/[0.05] dark:border-white/10 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/10 cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -165,7 +163,7 @@ export default function FeedbackSection() {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18 }}
+                transition={{ duration: 0.16 }}
                 className="space-y-3"
               >
                 <div className="flex items-center gap-1">
@@ -204,7 +202,7 @@ export default function FeedbackSection() {
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-label={`View review ${idx + 1}`}
-                  className={`h-1.5 rounded-full transition-all duration-150 cursor-pointer ${
+                  className={`h-1.5 rounded-full transition-[width,background-color] duration-150 cursor-pointer ${
                     idx === activeIndex
                       ? 'w-6 bg-[#059669] dark:bg-emerald-400'
                       : 'w-1.5 bg-slate-300 dark:bg-slate-600'
@@ -217,7 +215,7 @@ export default function FeedbackSection() {
           {/* Feedback Form */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-6px_rgba(15,23,42,0.06)] dark:bg-[#0B151D]/90 dark:border-white/10 space-y-4"
+            className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-6px_rgba(15,23,42,0.06)] dark:bg-[#0B151D] dark:border-white/10 space-y-4 transition-colors duration-100"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-sm font-semibold text-[#0F172A] dark:text-white">
@@ -234,7 +232,7 @@ export default function FeedbackSection() {
                       onMouseEnter={() => setHoverRating(star)}
                       onMouseLeave={() => setHoverRating(0)}
                       aria-label={`${star} star${star > 1 ? 's' : ''}`}
-                      className="p-0.5 transition-transform duration-150 hover:scale-110 cursor-pointer"
+                      className="p-0.5 transition-transform duration-100 hover:scale-110 cursor-pointer"
                     >
                       <Star
                         className={`w-5 h-5 ${
@@ -261,7 +259,7 @@ export default function FeedbackSection() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your Name"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-white/[0.04] dark:border-white/12 dark:text-white dark:placeholder-slate-500 dark:focus:bg-white/[0.06] dark:focus:border-emerald-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-white/[0.04] dark:border-white/12 dark:text-white dark:placeholder-slate-500 dark:focus:bg-white/[0.06] dark:focus:border-emerald-400"
                 />
               </div>
               <div>
@@ -275,7 +273,7 @@ export default function FeedbackSection() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email Address"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-white/[0.04] dark:border-white/12 dark:text-white dark:placeholder-slate-500 dark:focus:bg-white/[0.06] dark:focus:border-emerald-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-white/[0.04] dark:border-white/12 dark:text-white dark:placeholder-slate-500 dark:focus:bg-white/[0.06] dark:focus:border-emerald-400"
                 />
               </div>
             </div>
@@ -291,7 +289,7 @@ export default function FeedbackSection() {
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Share your thoughts on BriefReady's scoping workflow..."
                 required
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-white/[0.04] dark:border-white/12 dark:text-white dark:placeholder-slate-500 dark:focus:bg-white/[0.06] dark:focus:border-emerald-400 resize-y"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-colors duration-100 dark:bg-white/[0.04] dark:border-white/12 dark:text-white dark:placeholder-slate-500 dark:focus:bg-white/[0.06] dark:focus:border-emerald-400 resize-y"
               />
             </div>
 
@@ -311,7 +309,7 @@ export default function FeedbackSection() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm shadow-[0_4px_14px_-2px_rgba(5,150,105,0.3)] transition-all duration-150 disabled:opacity-60 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm shadow-[0_4px_14px_-2px_rgba(5,150,105,0.3)] transition-colors duration-100 disabled:opacity-60 cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>{submitting ? 'Submitting...' : 'Submit Feedback'}</span>
@@ -319,68 +317,52 @@ export default function FeedbackSection() {
           </form>
         </motion.div>
 
-        {/* RIGHT SIDE (50%): Clean Project Illustration */}
+        {/* RIGHT SIDE (50%): CSS-Variable Powered Project Illustration (Zero React Re-Renders on Theme Change) */}
         <motion.div
           initial={{ opacity: 0, x: 16 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.45 }}
           className="relative"
         >
-          <div className="relative rounded-3xl bg-gradient-to-br from-white via-[#F6F8FC] to-[#EEF2FF]/70 border border-[#E2E8F0] p-6 sm:p-8 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.1)] dark:from-[#0B1622] dark:via-[#0B141D] dark:to-[#111226] dark:border-white/10 dark:shadow-[0_32px_85px_rgba(0,0,0,0.65)] overflow-hidden">
-            {/* Ambient Washes */}
+          <div className="relative rounded-3xl bg-gradient-to-br from-white via-[#F6F8FC] to-[#EEF2FF]/70 border border-[#E2E8F0] p-6 sm:p-8 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.1)] dark:from-[#0B1622] dark:via-[#0B141D] dark:to-[#111226] dark:border-white/10 dark:shadow-[0_32px_85px_rgba(0,0,0,0.65)] overflow-hidden transition-colors duration-100">
             <div
-              className="pointer-events-none absolute -top-16 -left-16 w-60 h-60 rounded-full bg-emerald-200/35 blur-[80px] dark:bg-emerald-500/20 dark:blur-[90px]"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-indigo-200/35 blur-[85px] dark:bg-purple-600/25 dark:blur-[95px]"
+              className="pointer-events-none absolute inset-0 card-ambient-glow"
               aria-hidden="true"
             />
 
             {/* Floating Scope Protection Callouts */}
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-emerald-200 text-xs font-semibold text-[#059669] shadow-2xs dark:bg-[#071017]/90 dark:border-emerald-400/35 dark:text-emerald-200">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-emerald-200 text-xs font-semibold text-[#059669] shadow-2xs dark:bg-[#071017] dark:border-emerald-400/35 dark:text-emerald-200">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Scope Shield Active</span>
               </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-indigo-200 text-xs font-semibold text-[#6366F1] shadow-2xs dark:bg-[#071017]/90 dark:border-purple-400/35 dark:text-purple-200">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-indigo-200 text-xs font-semibold text-[#6366F1] shadow-2xs dark:bg-[#071017] dark:border-purple-400/35 dark:text-purple-200">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>AI Quote Grounding</span>
               </div>
             </div>
 
-            {/* Theme-Aware Custom Vector Scene */}
+            {/* CSS Variable Vector Scene (Theme Switches via Pure CSS Variables) */}
             <svg
               viewBox="0 0 560 400"
-              className="relative z-10 w-full h-auto drop-shadow-[0_14px_30px_rgba(15,23,42,0.08)] dark:drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)]"
+              className="relative z-10 w-full h-auto"
               role="img"
               aria-label="Illustration of a freelancer reviewing an AI-grounded project brief on a laptop"
             >
               <defs>
                 <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor={isDark ? '#0E1B26' : '#F6F8FC'} />
-                  <stop offset="100%" stopColor={isDark ? '#141830' : '#FFFFFF'} />
+                  <stop offset="0%" style={{ stopColor: 'var(--br-svg-screen-0)' }} />
+                  <stop offset="100%" style={{ stopColor: 'var(--br-svg-screen-1)' }} />
                 </linearGradient>
                 <linearGradient id="emGrad" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stopColor="#059669" />
                   <stop offset="100%" stopColor="#10B981" />
                 </linearGradient>
-                <linearGradient id="indGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#6366F1" />
-                  <stop offset="100%" stopColor="#4F46E5" />
-                </linearGradient>
               </defs>
 
               {/* Soft Shadow Base */}
-              <ellipse
-                cx="280"
-                cy="365"
-                rx="225"
-                ry="18"
-                fill={isDark ? '#04080D' : '#CBD5E1'}
-                opacity={isDark ? '0.85' : '0.45'}
-              />
+              <ellipse cx="280" cy="365" rx="225" ry="18" fill="var(--br-svg-ellipse)" />
 
               {/* Floating Card Left (Highlighted Client Chat) */}
               <g>
@@ -390,54 +372,19 @@ export default function FeedbackSection() {
                   width="178"
                   height="112"
                   rx="14"
-                  fill={isDark ? '#0B1520' : '#FFFFFF'}
-                  stroke={isDark ? '#34D399' : '#E2E8F0'}
-                  strokeOpacity={isDark ? '0.45' : '1'}
+                  fill="var(--br-svg-card)"
+                  stroke="var(--br-svg-card-em-stroke)"
                   strokeWidth="1.4"
                 />
-                <text
-                  x="34"
-                  y="56"
-                  fill={isDark ? '#A7F3D0' : '#059669'}
-                  fontSize="9.5"
-                  fontWeight="700"
-                >
+                <text x="34" y="56" fill="var(--br-svg-em-title)" fontSize="9.5" fontWeight="700">
                   HIGHLIGHTED CLIENT CHAT
                 </text>
-                <rect
-                  x="34"
-                  y="68"
-                  width="146"
-                  height="16"
-                  rx="5"
-                  fill={isDark ? '#10B981' : '#ECFDF5'}
-                  fillOpacity={isDark ? '0.22' : '1'}
-                />
-                <text
-                  x="40"
-                  y="79"
-                  fill={isDark ? '#6EE7B7' : '#065F46'}
-                  fontSize="8.5"
-                  fontWeight="600"
-                >
+                <rect x="34" y="68" width="146" height="16" rx="5" fill="var(--br-svg-em-bg)" />
+                <text x="40" y="79" fill="var(--br-svg-em-text)" fontSize="8.5" fontWeight="600">
                   “user login + payment gateway”
                 </text>
-                <rect
-                  x="34"
-                  y="90"
-                  width="118"
-                  height="16"
-                  rx="5"
-                  fill={isDark ? '#F59E0B' : '#FFFBEB'}
-                  fillOpacity={isDark ? '0.22' : '1'}
-                />
-                <text
-                  x="40"
-                  y="101"
-                  fill={isDark ? '#FCD34D' : '#92400E'}
-                  fontSize="8.5"
-                  fontWeight="600"
-                >
+                <rect x="34" y="90" width="118" height="16" rx="5" fill="var(--br-svg-amb-bg)" />
+                <text x="40" y="101" fill="var(--br-svg-amb-text)" fontSize="8.5" fontWeight="600">
                   “some pages · ASAP”
                 </text>
                 <rect x="34" y="114" width="94" height="18" rx="9" fill="url(#emGrad)" />
@@ -454,57 +401,26 @@ export default function FeedbackSection() {
                   width="182"
                   height="122"
                   rx="14"
-                  fill={isDark ? '#0E1426' : '#FFFFFF'}
-                  stroke={isDark ? '#A855F7' : '#E2E8F0'}
-                  strokeOpacity={isDark ? '0.45' : '1'}
+                  fill="var(--br-svg-card)"
+                  stroke="var(--br-svg-card-ind-stroke)"
                   strokeWidth="1.4"
                 />
-                <text
-                  x="372"
-                  y="46"
-                  fill={isDark ? '#DDD6FE' : '#6366F1'}
-                  fontSize="9.5"
-                  fontWeight="700"
-                >
+                <text x="372" y="46" fill="var(--br-svg-ind-title)" fontSize="9.5" fontWeight="700">
                   VERIFIED REQUIREMENTS
                 </text>
-                <circle
-                  cx="380"
-                  cy="66"
-                  r="6"
-                  fill={isDark ? '#10B981' : '#ECFDF5'}
-                  fillOpacity={isDark ? '0.25' : '1'}
-                />
-                <text
-                  x="377"
-                  y="69"
-                  fill={isDark ? '#34D399' : '#059669'}
-                  fontSize="8"
-                  fontWeight="700"
-                >
+                <circle cx="380" cy="66" r="6" fill="var(--br-svg-em-bg)" />
+                <text x="377" y="69" fill="var(--br-svg-em-title)" fontSize="8" fontWeight="700">
                   ✓
                 </text>
-                <text x="392" y="69" fill={isDark ? '#E2E8F0' : '#0F172A'} fontSize="9">
+                <text x="392" y="69" fill="var(--br-svg-text)" fontSize="9">
                   User Login &amp; Auth
                 </text>
 
-                <circle
-                  cx="380"
-                  cy="88"
-                  r="6"
-                  fill={isDark ? '#10B981' : '#ECFDF5'}
-                  fillOpacity={isDark ? '0.25' : '1'}
-                />
-                <text
-                  x="377"
-                  y="91"
-                  fill={isDark ? '#34D399' : '#059669'}
-                  fontSize="8"
-                  fontWeight="700"
-                >
+                <circle cx="380" cy="88" r="6" fill="var(--br-svg-em-bg)" />
+                <text x="377" y="91" fill="var(--br-svg-em-title)" fontSize="8" fontWeight="700">
                   ✓
                 </text>
-                <text x="392" y="91" fill={isDark ? '#E2E8F0' : '#0F172A'} fontSize="9">
+                <text x="392" y="91" fill="var(--br-svg-text)" fontSize="9">
                   Payment Gateway
                 </text>
 
@@ -514,18 +430,10 @@ export default function FeedbackSection() {
                   width="154"
                   height="24"
                   rx="8"
-                  fill={isDark ? '#6366F1' : '#EEF2FF'}
-                  fillOpacity={isDark ? '0.28' : '1'}
-                  stroke={isDark ? '#A855F7' : '#C7D2FE'}
-                  strokeOpacity="0.65"
+                  fill="var(--br-svg-ind-bg)"
+                  stroke="var(--br-svg-ind-stroke)"
                 />
-                <text
-                  x="384"
-                  y="123"
-                  fill={isDark ? '#E9D5FF' : '#4338CA'}
-                  fontSize="8.5"
-                  fontWeight="700"
-                >
+                <text x="384" y="123" fill="var(--br-svg-ind-text)" fontSize="8.5" fontWeight="700">
                   Scope v1.0 Protection On
                 </text>
               </g>
@@ -536,19 +444,15 @@ export default function FeedbackSection() {
                   cx="280"
                   cy="122"
                   r="24"
-                  fill={isDark ? '#1F2D3D' : '#E2E8F0'}
-                  stroke={isDark ? '#38BDF8' : '#CBD5E1'}
+                  fill="var(--br-svg-head)"
+                  stroke="var(--br-svg-head-stroke)"
                   strokeWidth="1.5"
                 />
-                <path
-                  d="M262 118 C264 102, 296 102, 298 118"
-                  fill={isDark ? '#0F172A' : '#334155'}
-                />
+                <path d="M262 118 C264 102, 296 102, 298 118" fill="var(--br-svg-hair)" />
                 <path
                   d="M214 218 C218 170, 245 154, 280 154 C315 154, 342 170, 346 218 Z"
-                  fill={isDark ? '#172434' : '#334155'}
-                  stroke={isDark ? '#6366F1' : '#475569'}
-                  strokeOpacity="0.45"
+                  fill="var(--br-svg-torso)"
+                  stroke="var(--br-svg-torso-stroke)"
                   strokeWidth="1.4"
                 />
               </g>
@@ -561,9 +465,8 @@ export default function FeedbackSection() {
                   width="284"
                   height="152"
                   rx="14"
-                  fill={isDark ? '#1E293B' : '#CBD5E1'}
-                  stroke={isDark ? '#94A3B8' : '#94A3B8'}
-                  strokeOpacity="0.55"
+                  fill="var(--br-svg-bezel)"
+                  stroke="var(--br-svg-bezel-stroke)"
                   strokeWidth="2"
                 />
                 <rect x="148" y="206" width="264" height="132" rx="8" fill="url(#screenGrad)" />
@@ -575,34 +478,14 @@ export default function FeedbackSection() {
                   width="244"
                   height="18"
                   rx="5"
-                  fill={isDark ? '#0A121B' : '#FFFFFF'}
+                  fill="var(--br-svg-inner-bar)"
                 />
                 <circle cx="168" cy="225" r="3.5" fill="#059669" />
-                <text
-                  x="176"
-                  y="228"
-                  fill={isDark ? '#F8FAFC' : '#0F172A'}
-                  fontSize="8"
-                  fontWeight="700"
-                >
+                <text x="176" y="228" fill="var(--br-svg-text)" fontSize="8" fontWeight="700">
                   BriefReady · Audit Engine
                 </text>
-                <rect
-                  x="338"
-                  y="219"
-                  width="56"
-                  height="12"
-                  rx="6"
-                  fill={isDark ? '#10B981' : '#ECFDF5'}
-                  fillOpacity={isDark ? '0.22' : '1'}
-                />
-                <text
-                  x="346"
-                  y="228"
-                  fill={isDark ? '#6EE7B7' : '#059669'}
-                  fontSize="7"
-                  fontWeight="700"
-                >
+                <rect x="338" y="219" width="56" height="12" rx="6" fill="var(--br-svg-em-bg)" />
+                <text x="346" y="228" fill="var(--br-svg-em-title)" fontSize="7" fontWeight="700">
                   76% Ready
                 </text>
 
@@ -613,17 +496,11 @@ export default function FeedbackSection() {
                   width="112"
                   height="86"
                   rx="7"
-                  fill={isDark ? '#0B1520' : '#FFFFFF'}
-                  stroke={isDark ? '#334155' : '#E2E8F0'}
+                  fill="var(--br-svg-card)"
+                  stroke="var(--br-svg-inner-line)"
                   strokeWidth="1"
                 />
-                <text
-                  x="166"
-                  y="256"
-                  fill={isDark ? '#94A3B8' : '#64748B'}
-                  fontSize="7"
-                  fontWeight="700"
-                >
+                <text x="166" y="256" fill="var(--br-svg-muted)" fontSize="7" fontWeight="700">
                   CLIENT MESSAGE
                 </text>
                 <rect
@@ -641,7 +518,7 @@ export default function FeedbackSection() {
                   width="80"
                   height="7"
                   rx="3"
-                  fill={isDark ? '#334155' : '#E2E8F0'}
+                  fill="var(--br-svg-inner-line)"
                 />
                 <rect
                   x="166"
@@ -652,22 +529,8 @@ export default function FeedbackSection() {
                   fill="#F59E0B"
                   fillOpacity="0.32"
                 />
-                <rect
-                  x="166"
-                  y="304"
-                  width="70"
-                  height="14"
-                  rx="5"
-                  fill={isDark ? '#10B981' : '#ECFDF5'}
-                  fillOpacity={isDark ? '0.2' : '1'}
-                />
-                <text
-                  x="172"
-                  y="314"
-                  fill={isDark ? '#6EE7B7' : '#059669'}
-                  fontSize="6.8"
-                  fontWeight="600"
-                >
+                <rect x="166" y="304" width="70" height="14" rx="5" fill="var(--br-svg-em-bg)" />
+                <text x="172" y="314" fill="var(--br-svg-em-title)" fontSize="6.8" fontWeight="600">
                   3 Exact Quotes
                 </text>
 
@@ -678,41 +541,19 @@ export default function FeedbackSection() {
                   width="124"
                   height="86"
                   rx="7"
-                  fill={isDark ? '#0B1520' : '#FFFFFF'}
-                  stroke={isDark ? '#334155' : '#E2E8F0'}
+                  fill="var(--br-svg-card)"
+                  stroke="var(--br-svg-inner-line)"
                   strokeWidth="1"
                 />
-                <text
-                  x="286"
-                  y="256"
-                  fill={isDark ? '#94A3B8' : '#64748B'}
-                  fontSize="7"
-                  fontWeight="700"
-                >
+                <text x="286" y="256" fill="var(--br-svg-muted)" fontSize="7" fontWeight="700">
                   BRIEF &amp; SCOPE SHIELD
                 </text>
-                <rect
-                  x="286"
-                  y="264"
-                  width="108"
-                  height="14"
-                  rx="4"
-                  fill={isDark ? '#10B981' : '#ECFDF5'}
-                  fillOpacity={isDark ? '0.16' : '1'}
-                />
-                <text x="292" y="274" fill={isDark ? '#A7F3D0' : '#065F46'} fontSize="6.8">
+                <rect x="286" y="264" width="108" height="14" rx="4" fill="var(--br-svg-em-bg)" />
+                <text x="292" y="274" fill="var(--br-svg-em-text)" fontSize="6.8">
                   ✓ Payment Gateway Verified
                 </text>
-                <rect
-                  x="286"
-                  y="283"
-                  width="108"
-                  height="14"
-                  rx="4"
-                  fill={isDark ? '#6366F1' : '#EEF2FF'}
-                  fillOpacity={isDark ? '0.18' : '1'}
-                />
-                <text x="292" y="293" fill={isDark ? '#DDD6FE' : '#4338CA'} fontSize="6.8">
+                <rect x="286" y="283" width="108" height="14" rx="4" fill="var(--br-svg-ind-bg)" />
+                <text x="292" y="293" fill="var(--br-svg-ind-text)" fontSize="6.8">
                   ML Defaults Tagged
                 </text>
                 <rect x="286" y="303" width="108" height="15" rx="5" fill="url(#emGrad)" />
@@ -723,18 +564,11 @@ export default function FeedbackSection() {
                 {/* Laptop Base */}
                 <path
                   d="M112 348 L448 348 L434 360 L126 360 Z"
-                  fill={isDark ? '#334155' : '#94A3B8'}
-                  stroke={isDark ? '#94A3B8' : '#64748B'}
+                  fill="var(--br-svg-base)"
+                  stroke="var(--br-svg-base-lip)"
                   strokeOpacity="0.35"
                 />
-                <rect
-                  x="248"
-                  y="348"
-                  width="64"
-                  height="4"
-                  rx="2"
-                  fill={isDark ? '#0F172A' : '#64748B'}
-                />
+                <rect x="248" y="348" width="64" height="4" rx="2" fill="var(--br-svg-base-lip)" />
               </g>
             </svg>
 
