@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { HashRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import HowItWorksSection from './components/HowItWorksSection';
@@ -28,7 +29,7 @@ function LandingPage() {
   const [legalModal, setLegalModal] = useState({ open: false, type: 'privacy' });
 
   return (
-    <div className="min-h-screen bg-[#060B10] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#F6F8FC] text-[#0F172A] dark:bg-[#060B10] dark:text-slate-100 flex flex-col transition-colors duration-200">
       <Navbar onOpenAuth={(mode) => setAuthModal({ open: true, mode })} />
 
       <main className="flex-1">
@@ -64,28 +65,30 @@ function LandingPage() {
 
 export default function App() {
   return (
-    <WorkspaceProvider>
-      <HashRouter>
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/client-review/:token" element={<ClientReviewPage />} />
-          <Route path="/dashboard" element={<DashboardLayout />}>
-            <Route index element={<Navigate to="/dashboard/active-audit" replace />} />
-            <Route path="new-audit" element={<NewAuditPage />} />
-            <Route path="active-audit" element={<ActiveAuditPage />} />
-            <Route path="living-brief" element={<LivingBriefPage />} />
-            <Route path="question-queue" element={<QuestionQueuePage />} />
-            <Route path="scope-diff" element={<ScopeDiffPage />} />
-            <Route path="ml-recommendations" element={<MlRecommendationsPage />} />
-            <Route path="dependency-radar" element={<DependencyRadarPage />} />
-            <Route path="history" element={<AuditHistoryPage />} />
-            <Route path="integrations" element={<IntegrationsPage />} />
-            <Route path="analytics" element={<AnalyticsPage />} />
-            <Route path="settings" element={<SettingsPage />} />
-          </Route>
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </HashRouter>
-    </WorkspaceProvider>
+    <ThemeProvider>
+      <WorkspaceProvider>
+        <HashRouter>
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/client-review/:token" element={<ClientReviewPage />} />
+            <Route path="/dashboard" element={<DashboardLayout />}>
+              <Route index element={<Navigate to="/dashboard/active-audit" replace />} />
+              <Route path="new-audit" element={<NewAuditPage />} />
+              <Route path="active-audit" element={<ActiveAuditPage />} />
+              <Route path="living-brief" element={<LivingBriefPage />} />
+              <Route path="question-queue" element={<QuestionQueuePage />} />
+              <Route path="scope-diff" element={<ScopeDiffPage />} />
+              <Route path="ml-recommendations" element={<MlRecommendationsPage />} />
+              <Route path="dependency-radar" element={<DependencyRadarPage />} />
+              <Route path="history" element={<AuditHistoryPage />} />
+              <Route path="integrations" element={<IntegrationsPage />} />
+              <Route path="analytics" element={<AnalyticsPage />} />
+              <Route path="settings" element={<SettingsPage />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </HashRouter>
+      </WorkspaceProvider>
+    </ThemeProvider>
   );
 }

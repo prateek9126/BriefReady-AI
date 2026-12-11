@@ -110,11 +110,11 @@ function highlightOriginalText(text, confirmedFacts, unclearTerms, focusedId, on
     const isFocused = active.some((a) => a.id === focusedId);
     const cls =
       primary.kind === 'confirmed'
-        ? `bg-[#ECFDF5] text-emerald-900 border-b border-emerald-400 ${
-            isFocused ? 'ring-2 ring-emerald-500/60' : ''
+        ? `bg-[#ECFDF5] text-emerald-900 border-b border-emerald-400 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-400/50 ${
+            isFocused ? 'ring-2 ring-[#059669]/50' : ''
           }`
-        : `bg-[#FFFBEB] text-amber-900 border-b border-amber-400 ${
-            isFocused ? 'ring-2 ring-amber-500/60' : ''
+        : `bg-[#FFFBEB] text-amber-900 border-b border-amber-400 dark:bg-amber-500/20 dark:text-amber-200 dark:border-amber-400/50 ${
+            isFocused ? 'ring-2 ring-amber-500/50' : ''
           }`;
 
     return (
@@ -125,7 +125,7 @@ function highlightOriginalText(text, confirmedFacts, unclearTerms, focusedId, on
         onMouseEnter={() => onFocus(primary.id)}
         onMouseLeave={() => onFocus(null)}
         onClick={() => onFocus(isFocused ? null : primary.id)}
-        className={`inline px-1.5 py-0.5 rounded font-medium transition cursor-pointer ${cls}`}
+        className={`inline px-1.5 py-0.5 rounded font-medium transition-all duration-150 cursor-pointer ${cls}`}
       >
         {slice}
       </button>
@@ -159,10 +159,10 @@ export default function ActiveAuditPage() {
 
   const metrics = calculateMetrics(activeAudit);
   const donutData = [
-    { name: 'Confirmed', value: Math.max(0, metrics.confirmedPct), color: '#10B981' },
+    { name: 'Confirmed', value: Math.max(0, metrics.confirmedPct), color: '#059669' },
     { name: 'Unclear', value: Math.max(0, metrics.unclearPct), color: '#F59E0B' },
-    { name: 'Assumed', value: Math.max(0, metrics.assumedPct || 0), color: '#8B5CF6' },
-    { name: 'Missing', value: Math.max(0, metrics.missingPct), color: '#EF4444' },
+    { name: 'Assumed', value: Math.max(0, metrics.assumedPct || 0), color: '#6366F1' },
+    { name: 'Missing', value: Math.max(0, metrics.missingPct), color: '#F43F5E' },
   ].filter((d) => d.value > 0);
 
   if (donutData.length === 0) {
@@ -222,7 +222,7 @@ export default function ActiveAuditPage() {
     <div className="space-y-6">
       {/* Subtle Top View Switcher (Audit / Risks / Analytics) */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl bg-white border border-[#E2E8F0] p-1 gap-1 shadow-2xs">
+        <div className="inline-flex rounded-xl bg-white dark:bg-[#111923] border border-[#E2E8F0] dark:border-slate-800 p-1 gap-1 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           {[
             { id: 'audit', label: 'Active Audit' },
             { id: 'risks', label: 'Dependency Risks' },
@@ -232,10 +232,10 @@ export default function ActiveAuditPage() {
               key={tab.id}
               type="button"
               onClick={() => setDashboardTab(tab.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer ${
                 dashboardTab === tab.id
-                  ? 'bg-[#ECFDF5] text-emerald-800 border border-emerald-200'
-                  : 'text-[#64748B] hover:text-[#0F172A] hover:bg-slate-50 border border-transparent'
+                  ? 'bg-[#ECFDF5] text-[#059669] border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
+                  : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F6F8FC] border border-transparent dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/[0.05]'
               }`}
             >
               {tab.label}
@@ -246,9 +246,9 @@ export default function ActiveAuditPage() {
         <button
           type="button"
           onClick={() => setShareOpen(true)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-slate-50 text-[#0F172A] text-xs font-semibold transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#F6F8FC] text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-150 dark:bg-[#111923] dark:border-slate-800 dark:text-slate-200 dark:hover:bg-slate-800 text-xs font-semibold cursor-pointer"
         >
-          <Link2 className="w-3.5 h-3.5 text-[#10B981]" />
+          <Link2 className="w-3.5 h-3.5 text-[#059669]" />
           <span>Share with Client</span>
         </button>
       </div>
@@ -260,29 +260,29 @@ export default function ActiveAuditPage() {
       ) : (
         <>
           {/* FULL-WIDTH WHITE PROJECT HEADER CARD */}
-          <div className="bg-white rounded-[16px] border border-[#E2E8F0] p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="bg-white dark:bg-[#111923] rounded-[16px] border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-6px_rgba(15,23,42,0.05)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             {/* LEFT SIDE: Project Icon, Name, Client, Source, Version */}
             <div className="flex items-start sm:items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] border border-emerald-200 flex items-center justify-center shrink-0">
-                <FolderKanban className="w-6 h-6 text-[#10B981]" />
+              <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] border border-emerald-200 dark:bg-emerald-500/15 dark:border-emerald-500/30 flex items-center justify-center shrink-0">
+                <FolderKanban className="w-6 h-6 text-[#059669] dark:text-emerald-400" />
               </div>
               <div>
-                <h1 className="text-[26px] sm:text-[28px] font-bold tracking-tight text-[#0F172A] leading-tight">
+                <h1 className="font-display text-[26px] sm:text-[28px] font-bold tracking-tight text-[#0F172A] dark:text-white leading-tight">
                   {activeAudit.projectName}
                 </h1>
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#64748B]">
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#64748B] dark:text-slate-400">
                   <span>{activeAudit.clientName}</span>
                   <span>•</span>
                   <span>Source: {activeAudit.source}</span>
                   <span>•</span>
-                  <span className="font-medium text-[#0F172A]">
+                  <span className="font-semibold text-[#0F172A] dark:text-slate-200">
                     Audit {activeAudit.version || 'v1.0'}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* CENTER: Circular Completeness Progress Chart + Dynamic Percentages */}
+            {/* CENTER: Circular Completeness Progress Chart + Stacked Bar + Dynamic Percentages */}
             <div className="flex items-center gap-4">
               <div className="relative w-16 h-16 shrink-0">
                 <ResponsiveContainer width="100%" height="100%">
@@ -301,30 +301,71 @@ export default function ActiveAuditPage() {
                     </Pie>
                   </PieChart>
                 </ResponsiveContainer>
-                <div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-[#0F172A]">
+                <div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-[#0F172A] dark:text-white">
                   {metrics.confirmedPct}%
                 </div>
               </div>
 
-              <div>
-                <div className="text-sm font-semibold text-[#0F172A]">Completeness Score</div>
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#64748B]">
-                  <span className="text-emerald-700">{metrics.confirmedPct}% Confirmed</span>
-                  <span className="text-amber-700">{metrics.unclearPct}% Unclear</span>
-                  <span className="text-rose-700">{metrics.missingPct}% Missing</span>
+              <div className="min-w-[210px]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-semibold text-[#0F172A] dark:text-white">
+                    Completeness Score
+                  </span>
+                  <span className="text-[11px] font-semibold text-[#059669] dark:text-emerald-400">
+                    {metrics.confirmedPct}% Ready
+                  </span>
+                </div>
+                <div className="mt-1.5 h-2 w-full rounded-full bg-[#F6F8FC] dark:bg-slate-800 overflow-hidden flex">
+                  {metrics.confirmedPct > 0 && (
+                    <div
+                      className="h-full bg-[#059669] transition-all duration-200"
+                      style={{ width: `${metrics.confirmedPct}%` }}
+                    />
+                  )}
+                  {metrics.unclearPct > 0 && (
+                    <div
+                      className="h-full bg-amber-400 transition-all duration-200"
+                      style={{ width: `${metrics.unclearPct}%` }}
+                    />
+                  )}
                   {(metrics.assumedPct || 0) > 0 && (
-                    <span className="text-purple-700">{metrics.assumedPct}% Assumed</span>
+                    <div
+                      className="h-full bg-[#6366F1] transition-all duration-200"
+                      style={{ width: `${metrics.assumedPct}%` }}
+                    />
+                  )}
+                  {metrics.missingPct > 0 && (
+                    <div
+                      className="h-full bg-rose-500 transition-all duration-200"
+                      style={{ width: `${metrics.missingPct}%` }}
+                    />
+                  )}
+                </div>
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#64748B] dark:text-slate-400">
+                  <span className="text-[#059669] dark:text-emerald-400">
+                    {metrics.confirmedPct}% Confirmed
+                  </span>
+                  <span className="text-amber-600 dark:text-amber-400">
+                    {metrics.unclearPct}% Unclear
+                  </span>
+                  <span className="text-rose-600 dark:text-rose-400">
+                    {metrics.missingPct}% Missing
+                  </span>
+                  {(metrics.assumedPct || 0) > 0 && (
+                    <span className="text-[#6366F1] dark:text-indigo-400">
+                      {metrics.assumedPct}% Assumed
+                    </span>
                   )}
                 </div>
               </div>
             </div>
 
-            {/* RIGHT SIDE: Green Lock Scope v1.0 + Outlined Export Brief */}
+            {/* RIGHT SIDE: Emerald Lock Scope v1.0 + Outlined Export Brief */}
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => toggleLockScope()}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#10B981] hover:bg-emerald-600 text-white text-sm font-semibold transition cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold shadow-[0_2px_10px_-2px_rgba(5,150,105,0.3)] transition-all duration-150 cursor-pointer"
               >
                 {activeAudit.locked ? (
                   <Unlock className="w-4 h-4" />
@@ -341,9 +382,9 @@ export default function ActiveAuditPage() {
               <button
                 type="button"
                 onClick={() => setExportOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] border border-[#E2E8F0] bg-white hover:bg-slate-50 text-[#0F172A] text-sm font-semibold transition cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#F6F8FC] text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800 text-sm font-semibold cursor-pointer"
               >
-                <Download className="w-4 h-4 text-[#64748B]" />
+                <Download className="w-4 h-4 text-[#64748B] dark:text-slate-400" />
                 <span>Export Brief</span>
               </button>
             </div>
@@ -352,19 +393,19 @@ export default function ActiveAuditPage() {
           {/* BALANCED TWO-COLUMN LAYOUT (Equal widths, 24px gap, NO connecting lines) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
             {/* LEFT COLUMN: ORIGINAL CLIENT MESSAGE + IDENTIFIED SOURCE EVIDENCE */}
-            <div className="bg-white rounded-[16px] border border-[#E2E8F0] p-6 shadow-xs space-y-6">
+            <div className="bg-white dark:bg-[#111923] rounded-[16px] border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-6px_rgba(15,23,42,0.05)] space-y-6">
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-[20px] font-semibold text-[#0F172A] flex items-center gap-2.5">
-                  <MessageSquare className="w-5 h-5 text-[#10B981]" />
+                <h2 className="font-display text-[20px] font-semibold text-[#0F172A] dark:text-white flex items-center gap-2.5">
+                  <MessageSquare className="w-5 h-5 text-[#059669]" />
                   <span>Original Client Message</span>
                 </h2>
-                <span className="px-3 py-1 rounded-full bg-[#F5F7FA] border border-[#E2E8F0] text-xs font-medium text-[#64748B]">
+                <span className="px-3 py-1 rounded-full bg-[#F6F8FC] border border-[#E2E8F0] text-xs font-medium text-[#64748B] dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300">
                   {activeAudit.source}
                 </span>
               </div>
 
-              {/* Exact Original Message in Light Grey Rounded Container */}
-              <div className="rounded-[12px] bg-[#F8FAFC] border border-[#E2E8F0] p-5 text-[15px] leading-relaxed text-[#0F172A] break-words">
+              {/* Exact Original Message in Soft Grey-Blue Container */}
+              <div className="rounded-xl bg-[#F6F8FC] dark:bg-slate-900/70 border border-[#E2E8F0] dark:border-slate-800 p-5 text-[15px] leading-relaxed text-[#0F172A] dark:text-slate-200 break-words">
                 “
                 {highlightOriginalText(
                   activeAudit.originalMessage,
@@ -376,18 +417,24 @@ export default function ActiveAuditPage() {
                 ”
               </div>
 
-              <hr className="border-[#E2E8F0]" />
+              <hr className="border-[#E2E8F0] dark:border-slate-800" />
 
               {/* Identified Source Evidence (Two Organized Columns, Zero Lines/Arrows) */}
               <div className="space-y-4">
-                <h3 className="text-sm font-semibold text-[#0F172A]">Identified Source Evidence</h3>
+                <h3 className="text-sm font-semibold text-[#0F172A] dark:text-white">
+                  Identified Source Evidence
+                </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Confirmed Evidence Column */}
                   <div className="space-y-2.5">
-                    <div className="text-xs font-medium text-[#64748B]">Confirmed evidence</div>
+                    <div className="text-xs font-medium text-[#64748B] dark:text-slate-400">
+                      Confirmed evidence
+                    </div>
                     {confirmedEvidenceLabels.length === 0 ? (
-                      <p className="text-xs text-[#64748B]">No exact quotes verified yet.</p>
+                      <p className="text-xs text-[#64748B] dark:text-slate-400">
+                        No exact quotes verified yet.
+                      </p>
                     ) : (
                       <div className="flex flex-col items-start gap-2">
                         {confirmedEvidenceLabels.map((item) => (
@@ -397,11 +444,13 @@ export default function ActiveAuditPage() {
                             onMouseEnter={() => setFocusedId(item.id)}
                             onMouseLeave={() => setFocusedId(null)}
                             onClick={() => setFocusedId(focusedId === item.id ? null : item.id)}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECFDF5] border border-emerald-200 text-xs font-medium text-emerald-900 transition cursor-pointer ${
-                              focusedId === item.id ? 'ring-2 ring-emerald-500/40' : 'hover:bg-emerald-100/70'
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECFDF5] border border-emerald-200 text-xs font-medium text-emerald-900 transition-all duration-150 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-200 cursor-pointer ${
+                              focusedId === item.id
+                                ? 'ring-2 ring-[#059669]/40'
+                                : 'hover:bg-emerald-100/70 dark:hover:bg-emerald-500/25'
                             }`}
                           >
-                            <Check className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
+                            <Check className="w-3.5 h-3.5 text-[#059669] dark:text-emerald-400 shrink-0" />
                             <span>“{item.phrase}”</span>
                           </button>
                         ))}
@@ -411,9 +460,13 @@ export default function ActiveAuditPage() {
 
                   {/* Unclear Evidence Column */}
                   <div className="space-y-2.5">
-                    <div className="text-xs font-medium text-[#64748B]">Unclear evidence</div>
+                    <div className="text-xs font-medium text-[#64748B] dark:text-slate-400">
+                      Unclear evidence
+                    </div>
                     {unclearEvidenceLabels.length === 0 ? (
-                      <p className="text-xs text-[#64748B]">No ambiguous phrases detected.</p>
+                      <p className="text-xs text-[#64748B] dark:text-slate-400">
+                        No ambiguous phrases detected.
+                      </p>
                     ) : (
                       <div className="flex flex-col items-start gap-2">
                         {unclearEvidenceLabels.map((item) => (
@@ -423,11 +476,13 @@ export default function ActiveAuditPage() {
                             onMouseEnter={() => setFocusedId(item.id)}
                             onMouseLeave={() => setFocusedId(null)}
                             onClick={() => setFocusedId(focusedId === item.id ? null : item.id)}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFBEB] border border-amber-200 text-xs font-medium text-amber-900 transition cursor-pointer ${
-                              focusedId === item.id ? 'ring-2 ring-amber-500/40' : 'hover:bg-amber-100/70'
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFBEB] border border-amber-200 text-xs font-medium text-amber-900 transition-all duration-150 dark:bg-amber-500/15 dark:border-amber-500/30 dark:text-amber-200 cursor-pointer ${
+                              focusedId === item.id
+                                ? 'ring-2 ring-amber-500/40'
+                                : 'hover:bg-amber-100/70 dark:hover:bg-amber-500/25'
                             }`}
                           >
-                            <HelpCircle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                            <HelpCircle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                             <span>“{item.phrase}”</span>
                           </button>
                         ))}
@@ -441,19 +496,21 @@ export default function ActiveAuditPage() {
             {/* RIGHT COLUMN: CONFIRMED FACTS, UNCLEAR TERMS, MISSING DECISIONS */}
             <div className="space-y-6">
               {/* 1. Confirmed Facts */}
-              <div className="bg-white rounded-[16px] border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+              <div className="bg-white dark:bg-[#111923] rounded-[16px] border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-6px_rgba(15,23,42,0.05)] space-y-4">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-[20px] font-semibold text-[#0F172A] flex items-center gap-2.5">
-                    <CheckCircle2 className="w-5 h-5 text-[#10B981]" />
+                  <h2 className="font-display text-[20px] font-semibold text-[#0F172A] dark:text-white flex items-center gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-[#059669]" />
                     <span>Confirmed Facts</span>
                   </h2>
-                  <span className="text-xs font-semibold text-emerald-700 bg-[#ECFDF5] border border-emerald-200 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-semibold text-[#059669] bg-[#ECFDF5] border border-emerald-200 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300 px-2.5 py-1 rounded-full">
                     {activeAudit.confirmedFacts.length} Verified
                   </span>
                 </div>
 
                 {activeAudit.confirmedFacts.length === 0 ? (
-                  <p className="text-sm text-[#64748B]">No confirmed requirements extracted yet.</p>
+                  <p className="text-sm text-[#64748B] dark:text-slate-400">
+                    No confirmed requirements extracted yet.
+                  </p>
                 ) : (
                   <div className="space-y-3">
                     {activeAudit.confirmedFacts.map((fact) => {
@@ -463,26 +520,26 @@ export default function ActiveAuditPage() {
                           key={fact.id}
                           onMouseEnter={() => setFocusedId(fact.id)}
                           onMouseLeave={() => setFocusedId(null)}
-                          className={`rounded-[10px] bg-[#ECFDF5] border p-4 transition flex flex-wrap items-center justify-between gap-3 ${
+                          className={`rounded-xl bg-[#ECFDF5] dark:bg-emerald-500/10 border p-4 transition-all duration-150 flex flex-wrap items-center justify-between gap-3 ${
                             focusedId === fact.id
-                              ? 'border-[#10B981] shadow-xs'
-                              : 'border-emerald-200/80'
+                              ? 'border-[#059669] shadow-xs dark:border-emerald-400'
+                              : 'border-emerald-200/80 dark:border-emerald-500/25'
                           }`}
                         >
                           <div className="flex items-start gap-3 min-w-0">
-                            <div className="w-8 h-8 rounded-lg bg-white border border-emerald-200 flex items-center justify-center shrink-0 mt-0.5">
-                              <FeatureIcon className="w-4 h-4 text-[#10B981]" />
+                            <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                              <FeatureIcon className="w-4 h-4 text-[#059669] dark:text-emerald-400" />
                             </div>
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-[15px] font-semibold text-[#0F172A]">
+                                <span className="text-[15px] font-semibold text-[#0F172A] dark:text-white">
                                   {fact.title}
                                 </span>
-                                <span className="text-[11px] font-semibold text-emerald-800 bg-white border border-emerald-200 px-2 py-0.5 rounded-full">
+                                <span className="text-[11px] font-semibold text-[#059669] bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-500/30 dark:text-emerald-300 px-2 py-0.5 rounded-full">
                                   Confirmed
                                 </span>
                               </div>
-                              <div className="text-xs text-[#64748B] mt-1">
+                              <div className="text-xs text-[#64748B] dark:text-slate-400 mt-1">
                                 Source quote: “{fact.quote}”
                               </div>
                             </div>
@@ -502,7 +559,7 @@ export default function ActiveAuditPage() {
                                 })
                               }
                               title="View Evidence"
-                              className="p-1.5 rounded-lg border border-emerald-200 bg-white text-[#64748B] hover:text-[#0F172A] cursor-pointer"
+                              className="p-1.5 rounded-lg border border-emerald-200 bg-white text-[#64748B] hover:text-[#0F172A] transition-colors duration-150 dark:bg-slate-900 dark:border-emerald-500/30 dark:text-slate-300 dark:hover:text-white cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
                             </button>
@@ -513,7 +570,7 @@ export default function ActiveAuditPage() {
                                 setEditValue(fact.title);
                               }}
                               title="Edit Requirement"
-                              className="p-1.5 rounded-lg border border-emerald-200 bg-white text-[#64748B] hover:text-[#0F172A] cursor-pointer"
+                              className="p-1.5 rounded-lg border border-emerald-200 bg-white text-[#64748B] hover:text-[#0F172A] transition-colors duration-150 dark:bg-slate-900 dark:border-emerald-500/30 dark:text-slate-300 dark:hover:text-white cursor-pointer"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                             </button>
@@ -526,19 +583,21 @@ export default function ActiveAuditPage() {
               </div>
 
               {/* 2. Unclear Terms */}
-              <div className="bg-white rounded-[16px] border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+              <div className="bg-white dark:bg-[#111923] rounded-[16px] border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-6px_rgba(15,23,42,0.05)] space-y-4">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-[20px] font-semibold text-[#0F172A] flex items-center gap-2.5">
+                  <h2 className="font-display text-[20px] font-semibold text-[#0F172A] dark:text-white flex items-center gap-2.5">
                     <HelpCircle className="w-5 h-5 text-amber-500" />
                     <span>Unclear Terms</span>
                   </h2>
-                  <span className="text-xs font-medium text-[#64748B]">
+                  <span className="text-xs font-medium text-[#64748B] dark:text-slate-400">
                     {activeAudit.unclearTerms.filter((u) => u.status === 'unclear').length} Open
                   </span>
                 </div>
 
                 {activeAudit.unclearTerms.length === 0 ? (
-                  <p className="text-sm text-[#64748B]">No ambiguous terms detected.</p>
+                  <p className="text-sm text-[#64748B] dark:text-slate-400">
+                    No ambiguous terms detected.
+                  </p>
                 ) : (
                   <div className="space-y-3">
                     {activeAudit.unclearTerms.map((term) => {
@@ -549,27 +608,29 @@ export default function ActiveAuditPage() {
                           key={term.id}
                           onMouseEnter={() => setFocusedId(term.id)}
                           onMouseLeave={() => setFocusedId(null)}
-                          className={`rounded-[10px] border p-4 transition flex flex-wrap items-center justify-between gap-3 ${
+                          className={`rounded-xl border p-4 transition-all duration-150 flex flex-wrap items-center justify-between gap-3 ${
                             isResolved
-                              ? 'bg-[#ECFDF5] border-emerald-200'
+                              ? 'bg-[#ECFDF5] border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/25'
                               : focusedId === term.id
-                              ? 'bg-[#FFFBEB] border-amber-400'
-                              : 'bg-[#FFFBEB] border-amber-200/90'
+                              ? 'bg-[#FFFBEB] border-amber-400 dark:bg-amber-500/15 dark:border-amber-400'
+                              : 'bg-[#FFFBEB] border-amber-200/90 dark:bg-amber-500/10 dark:border-amber-500/25'
                           }`}
                         >
                           <div className="flex items-start gap-3 min-w-0">
-                            <div className="w-8 h-8 rounded-lg bg-white border border-amber-200 flex items-center justify-center shrink-0 mt-0.5">
+                            <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-500/30 flex items-center justify-center shrink-0 mt-0.5">
                               <TermIcon
                                 className={`w-4 h-4 ${
-                                  isResolved ? 'text-[#10B981]' : 'text-amber-600'
+                                  isResolved
+                                    ? 'text-[#059669]'
+                                    : 'text-amber-600 dark:text-amber-400'
                                 }`}
                               />
                             </div>
                             <div className="min-w-0">
-                              <div className="text-[15px] font-semibold text-[#0F172A]">
+                              <div className="text-[15px] font-semibold text-[#0F172A] dark:text-white">
                                 {term.title}
                               </div>
-                              <div className="text-xs text-[#64748B] mt-0.5">
+                              <div className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
                                 {isResolved
                                   ? `Clarified: ${term.clarificationNote}`
                                   : `Ambiguous phrase: ${(term.quotes || [])
@@ -580,14 +641,14 @@ export default function ActiveAuditPage() {
                           </div>
 
                           {isResolved ? (
-                            <span className="text-xs font-semibold text-emerald-700 bg-white border border-emerald-200 px-3 py-1 rounded-lg">
+                            <span className="text-xs font-semibold text-[#059669] bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-500/30 dark:text-emerald-300 px-3 py-1 rounded-lg">
                               Confirmed
                             </span>
                           ) : (
                             <button
                               type="button"
                               onClick={() => openResolveDialog('unclear', term)}
-                              className="px-3.5 py-1.5 rounded-[10px] border border-amber-300 bg-white hover:bg-amber-50 text-amber-800 text-xs font-semibold transition cursor-pointer shrink-0"
+                              className="px-3.5 py-1.5 rounded-xl border border-amber-300 bg-white hover:bg-amber-50 text-amber-800 dark:bg-slate-900 dark:border-amber-500/40 dark:text-amber-300 dark:hover:bg-amber-500/10 text-xs font-semibold transition-colors duration-150 cursor-pointer shrink-0"
                             >
                               Clarify
                             </button>
@@ -600,20 +661,22 @@ export default function ActiveAuditPage() {
               </div>
 
               {/* 3. Missing Decisions */}
-              <div className="bg-white rounded-[16px] border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+              <div className="bg-white dark:bg-[#111923] rounded-[16px] border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-6px_rgba(15,23,42,0.05)] space-y-4">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-[20px] font-semibold text-[#0F172A] flex items-center gap-2.5">
+                  <h2 className="font-display text-[20px] font-semibold text-[#0F172A] dark:text-white flex items-center gap-2.5">
                     <AlertTriangle className="w-5 h-5 text-rose-500" />
                     <span>Missing Decisions</span>
                   </h2>
-                  <span className="text-xs font-medium text-[#64748B]">
+                  <span className="text-xs font-medium text-[#64748B] dark:text-slate-400">
                     {activeAudit.missingDecisions.filter((m) => m.status === 'missing').length}{' '}
                     Missing
                   </span>
                 </div>
 
                 {activeAudit.missingDecisions.length === 0 ? (
-                  <p className="text-sm text-[#64748B]">All category-relevant decisions covered.</p>
+                  <p className="text-sm text-[#64748B] dark:text-slate-400">
+                    All category-relevant decisions covered.
+                  </p>
                 ) : (
                   <div className="space-y-3">
                     {activeAudit.missingDecisions.map((item) => {
@@ -623,46 +686,46 @@ export default function ActiveAuditPage() {
                       return (
                         <div
                           key={item.id}
-                          className={`rounded-[10px] border p-4 transition flex flex-wrap items-center justify-between gap-3 ${
+                          className={`rounded-xl border p-4 transition-all duration-150 flex flex-wrap items-center justify-between gap-3 ${
                             isConfirmed
-                              ? 'bg-[#ECFDF5] border-emerald-200'
+                              ? 'bg-[#ECFDF5] border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/25'
                               : isMl
-                              ? 'bg-purple-50 border-purple-200'
-                              : 'bg-[#FFF1F2] border-rose-200/90'
+                              ? 'bg-[#EEF2FF] border-indigo-200 dark:bg-indigo-500/10 dark:border-indigo-500/30'
+                              : 'bg-[#FFF1F2] border-rose-200/90 dark:bg-rose-500/10 dark:border-rose-500/25'
                           }`}
                         >
                           <div className="flex items-start gap-3 min-w-0 flex-1">
                             <div
-                              className={`w-8 h-8 rounded-lg bg-white border flex items-center justify-center shrink-0 mt-0.5 ${
+                              className={`w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border flex items-center justify-center shrink-0 mt-0.5 ${
                                 isConfirmed
-                                  ? 'border-emerald-200'
+                                  ? 'border-emerald-200 dark:border-emerald-500/30'
                                   : isMl
-                                  ? 'border-purple-200'
-                                  : 'border-rose-200'
+                                  ? 'border-indigo-200 dark:border-indigo-500/30'
+                                  : 'border-rose-200 dark:border-rose-500/30'
                               }`}
                             >
                               <MissingIcon
                                 className={`w-4 h-4 ${
                                   isConfirmed
-                                    ? 'text-[#10B981]'
+                                    ? 'text-[#059669]'
                                     : isMl
-                                    ? 'text-purple-600'
-                                    : 'text-rose-600'
+                                    ? 'text-[#6366F1]'
+                                    : 'text-rose-600 dark:text-rose-400'
                                 }`}
                               />
                             </div>
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-[15px] font-semibold text-[#0F172A]">
+                                <span className="text-[15px] font-semibold text-[#0F172A] dark:text-white">
                                   {item.title}
                                 </span>
                                 {isMl && (
-                                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">
+                                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-200">
                                     ML-Assumed Default
                                   </span>
                                 )}
                               </div>
-                              <div className="text-xs text-[#64748B] mt-0.5">
+                              <div className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
                                 {isConfirmed
                                   ? `Client approved: “${item.clientApproval?.evidenceQuote}”`
                                   : isMl
@@ -673,14 +736,14 @@ export default function ActiveAuditPage() {
                           </div>
 
                           {isConfirmed ? (
-                            <span className="text-xs font-semibold text-emerald-700 bg-white border border-emerald-200 px-3 py-1 rounded-lg shrink-0">
+                            <span className="text-xs font-semibold text-[#059669] bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-500/30 dark:text-emerald-300 px-3 py-1 rounded-lg shrink-0">
                               Confirmed
                             </span>
                           ) : (
                             <button
                               type="button"
                               onClick={() => openResolveDialog('missing', item)}
-                              className="px-3.5 py-1.5 rounded-[10px] border border-rose-300 bg-white hover:bg-rose-50 text-rose-700 text-xs font-semibold transition cursor-pointer shrink-0"
+                              className="px-3.5 py-1.5 rounded-xl border border-rose-300 bg-white hover:bg-rose-50 text-rose-700 dark:bg-slate-900 dark:border-rose-500/40 dark:text-rose-300 dark:hover:bg-rose-500/10 text-xs font-semibold transition-colors duration-150 cursor-pointer shrink-0"
                             >
                               Add
                             </button>
@@ -704,24 +767,28 @@ export default function ActiveAuditPage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-white rounded-[16px] border border-[#E2E8F0] p-6 shadow-xl space-y-3 relative"
+            className="w-full max-w-md bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-xl space-y-3 relative"
           >
             <button
               type="button"
               onClick={() => setEvidenceModal(null)}
-              className="absolute top-4 right-4 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+              className="absolute top-4 right-4 p-1 text-[#64748B] hover:text-[#0F172A] dark:hover:text-white cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
-            <h3 className="text-base font-bold text-[#0F172A]">{evidenceModal.title}</h3>
-            <span className="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-emerald-800">
+            <h3 className="text-base font-bold text-[#0F172A] dark:text-white">
+              {evidenceModal.title}
+            </h3>
+            <span className="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#059669] dark:bg-emerald-500/20 dark:text-emerald-300">
               {evidenceModal.status}
             </span>
-            <div className="rounded-[10px] bg-[#F5F7FA] border border-[#E2E8F0] p-3 text-xs text-[#0F172A]">
-              <div className="font-semibold text-[#64748B] mb-1">Exact Supporting Quote</div>
+            <div className="rounded-xl bg-[#F6F8FC] dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 p-3 text-xs text-[#0F172A] dark:text-slate-200">
+              <div className="font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+                Exact Supporting Quote
+              </div>
               “{evidenceModal.quote}”
             </div>
-            <p className="text-xs text-[#64748B]">{evidenceModal.note}</p>
+            <p className="text-xs text-[#64748B] dark:text-slate-400">{evidenceModal.note}</p>
           </div>
         </div>
       )}
@@ -734,20 +801,22 @@ export default function ActiveAuditPage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-white rounded-[16px] border border-[#E2E8F0] p-6 shadow-xl space-y-4"
+            className="w-full max-w-md bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-xl space-y-4"
           >
-            <h3 className="text-base font-bold text-[#0F172A]">Edit Requirement Name</h3>
+            <h3 className="text-base font-bold text-[#0F172A] dark:text-white">
+              Edit Requirement Name
+            </h3>
             <input
               type="text"
               value={editValue}
               onChange={(e) => setEditValue(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-[10px] border border-[#E2E8F0] text-sm text-[#0F172A] focus:outline-none focus:border-[#10B981]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
             />
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setEditModal(null)}
-                className="px-3.5 py-2 rounded-[10px] text-xs font-semibold text-[#64748B] hover:bg-slate-100 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#64748B] hover:bg-[#F6F8FC] dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
               >
                 Cancel
               </button>
@@ -757,7 +826,7 @@ export default function ActiveAuditPage() {
                   editRequirementItem(editModal.group, editModal.id, editValue);
                   setEditModal(null);
                 }}
-                className="px-4 py-2 rounded-[10px] bg-[#10B981] text-white text-xs font-semibold hover:bg-emerald-600 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold transition-colors duration-150 cursor-pointer"
               >
                 Save Changes
               </button>
@@ -774,22 +843,22 @@ export default function ActiveAuditPage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-white rounded-[16px] border border-[#E2E8F0] p-6 shadow-xl space-y-4 relative"
+            className="w-full max-w-lg bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-xl space-y-4 relative"
           >
             <button
               type="button"
               onClick={() => setResolveModal(null)}
-              className="absolute top-4 right-4 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+              className="absolute top-4 right-4 p-1 text-[#64748B] hover:text-[#0F172A] dark:hover:text-white cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
             <div>
-              <h3 className="text-base font-bold text-[#0F172A]">
+              <h3 className="text-base font-bold text-[#0F172A] dark:text-white">
                 {resolveModal.type === 'missing' ? 'Add Decision' : 'Clarify Term'}:{' '}
                 {resolveModal.item.title}
               </h3>
-              <p className="text-xs text-[#64748B] mt-1">
+              <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1">
                 Guardrail: Items cannot become <strong>Client-Confirmed</strong> without supporting
                 client evidence and recorded client approval.
               </p>
@@ -797,7 +866,7 @@ export default function ActiveAuditPage() {
 
             <form onSubmit={(e) => handleResolveSubmit(e, 'confirmed')} className="space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] dark:text-slate-200 mb-1">
                   Supporting Client Quote / Decision Detail
                 </label>
                 <input
@@ -805,12 +874,12 @@ export default function ActiveAuditPage() {
                   value={resolveQuote}
                   onChange={(e) => setResolveQuote(e.target.value)}
                   placeholder='e.g. "Client confirmed Stripe in USD on Vercel"'
-                  className="w-full px-3.5 py-2 rounded-[10px] border border-[#E2E8F0] text-sm text-[#0F172A] focus:outline-none focus:border-[#10B981]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] dark:text-slate-200 mb-1">
                   Recorded Client Approval Note (Channel &amp; Date)
                 </label>
                 <input
@@ -818,7 +887,7 @@ export default function ActiveAuditPage() {
                   value={resolveApproval}
                   onChange={(e) => setResolveApproval(e.target.value)}
                   placeholder="e.g. Approved by client via WhatsApp on Dec 12"
-                  className="w-full px-3.5 py-2 rounded-[10px] border border-[#E2E8F0] text-sm text-[#0F172A] focus:outline-none focus:border-[#10B981]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                 />
               </div>
 
@@ -827,13 +896,13 @@ export default function ActiveAuditPage() {
                   <button
                     type="button"
                     onClick={() => handleResolveSubmit(null, 'ml-assumed')}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#6366F1] hover:bg-indigo-600 text-white text-xs font-semibold transition-colors duration-150 cursor-pointer"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     Save as ML-Assumed Default
                   </button>
                 ) : (
-                  <span className="text-[11px] text-[#64748B] inline-flex items-center gap-1">
+                  <span className="text-[11px] text-[#64748B] dark:text-slate-400 inline-flex items-center gap-1">
                     <ShieldAlert className="w-3.5 h-3.5" />
                     Client approval note required
                   </span>
@@ -841,7 +910,7 @@ export default function ActiveAuditPage() {
 
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-[10px] bg-[#10B981] hover:bg-emerald-600 text-white text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold transition-colors duration-150 cursor-pointer"
                 >
                   Confirm with Client Evidence
                 </button>

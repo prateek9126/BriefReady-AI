@@ -129,14 +129,16 @@ export default function NewAuditPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Header */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mb-2">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#059669] bg-[#ECFDF5] border border-emerald-200 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300 px-2.5 py-0.5 rounded-full mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             Strict Fact-Only Intake · Draft Recovery Enabled
           </span>
-          <h1 className="text-2xl font-bold text-slate-900">New Client Brief Audit</h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <h1 className="font-display text-2xl font-bold text-[#0F172A] dark:text-white">
+            New Client Brief Audit
+          </h1>
+          <p className="text-sm text-[#64748B] dark:text-slate-400 mt-1">
             Paste raw client chats from any channel to extract quote-anchored facts, unclear phrases,
             and missing decisions.
           </p>
@@ -144,9 +146,9 @@ export default function NewAuditPage() {
         <button
           type="button"
           onClick={handleLoadSample}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] hover:bg-slate-100 text-[#0F172A] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 text-xs font-semibold transition-colors duration-150 cursor-pointer"
         >
-          <Wand2 className="w-4 h-4 text-indigo-600" />
+          <Wand2 className="w-4 h-4 text-[#6366F1]" />
           Load Sample Project
         </button>
       </div>
@@ -154,11 +156,14 @@ export default function NewAuditPage() {
       {/* Input Workspace Form */}
       <form
         onSubmit={handleAnalyze}
-        className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5"
+        className="bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-5"
       >
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label htmlFor="projectName" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label
+              htmlFor="projectName"
+              className="block text-xs font-semibold text-[#0F172A] dark:text-slate-200 mb-1.5"
+            >
               Project Name
             </label>
             <input
@@ -167,12 +172,15 @@ export default function NewAuditPage() {
               value={projectName}
               onChange={(e) => setProjectName(e.target.value)}
               placeholder="e.g. E-Commerce Web Portal"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
             />
           </div>
 
           <div>
-            <label htmlFor="clientName" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label
+              htmlFor="clientName"
+              className="block text-xs font-semibold text-[#0F172A] dark:text-slate-200 mb-1.5"
+            >
               Client Name
             </label>
             <input
@@ -181,19 +189,22 @@ export default function NewAuditPage() {
               value={clientName}
               onChange={(e) => setClientName(e.target.value)}
               placeholder="e.g. Northwind Retail Co."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
             />
           </div>
 
           <div>
-            <label htmlFor="projectCategory" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label
+              htmlFor="projectCategory"
+              className="block text-xs font-semibold text-[#0F172A] dark:text-slate-200 mb-1.5"
+            >
               Project Category
             </label>
             <select
               id="projectCategory"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
             >
               {PROJECT_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -206,17 +217,19 @@ export default function NewAuditPage() {
 
         {/* Source Channel Selector */}
         <div>
-          <span className="block text-xs font-semibold text-slate-700 mb-2">Source Channel</span>
+          <span className="block text-xs font-semibold text-[#0F172A] dark:text-slate-200 mb-2">
+            Source Channel
+          </span>
           <div className="flex flex-wrap gap-2">
             {SOURCE_CHANNELS.map((ch) => (
               <button
                 key={ch}
                 type="button"
                 onClick={() => setSource(ch)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 cursor-pointer ${
                   source === ch
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    ? 'bg-[#ECFDF5] text-[#059669] border-emerald-300 shadow-2xs dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40'
+                    : 'bg-white text-[#64748B] border-[#E2E8F0] hover:bg-[#F6F8FC] hover:text-[#0F172A] dark:bg-slate-900 dark:text-slate-400 dark:border-slate-700'
                 }`}
               >
                 {ch}
@@ -228,8 +241,11 @@ export default function NewAuditPage() {
         {/* Raw Client Message Textarea */}
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <label htmlFor="rawMessage" className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-              <FileText className="w-3.5 h-3.5 text-slate-500" />
+            <label
+              htmlFor="rawMessage"
+              className="text-xs font-semibold text-[#0F172A] dark:text-slate-200 flex items-center gap-1.5"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#059669]" />
               Raw Client Message
             </label>
 
@@ -237,7 +253,7 @@ export default function NewAuditPage() {
               <button
                 type="button"
                 onClick={handlePasteClipboard}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#E2E8F0] bg-[#F6F8FC] text-xs font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 transition-colors duration-150 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 cursor-pointer"
               >
                 <ClipboardPaste className="w-3.5 h-3.5" />
                 Paste from Clipboard
@@ -245,7 +261,7 @@ export default function NewAuditPage() {
               <button
                 type="button"
                 onClick={handleClear}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#E2E8F0] bg-[#F6F8FC] text-xs font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 transition-colors duration-150 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 cursor-pointer"
               >
                 <Eraser className="w-3.5 h-3.5" />
                 Clear Input
@@ -259,12 +275,12 @@ export default function NewAuditPage() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Paste raw WhatsApp chats, Slack threads, email chains, or call notes here..."
-            className="w-full p-4 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-800 leading-relaxed focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+            className="w-full p-4 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-sm text-[#0F172A] placeholder-[#64748B] leading-relaxed focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
           />
 
-          <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
+          <div className="mt-2 flex items-center justify-between text-xs text-[#64748B] dark:text-slate-400">
             <span>Two-pass substring verifier preserves every word verbatim.</span>
-            <span className="font-mono">{message.length} characters</span>
+            <span className="font-mono-code">{message.length} characters</span>
           </div>
         </div>
 
@@ -273,21 +289,21 @@ export default function NewAuditPage() {
           <motion.div
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-xl bg-indigo-50/70 border border-indigo-200 p-4 space-y-2.5"
+            className="rounded-xl bg-[#ECFDF5] border border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/30 p-4 space-y-2.5"
           >
-            <div className="flex items-center justify-between text-xs font-semibold text-indigo-900">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#0F172A] dark:text-emerald-200">
               <span className="inline-flex items-center gap-2">
-                <Loader2 className="w-4 h-4 animate-spin text-indigo-600" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#059669]" />
                 {PROGRESS_STAGES[stageIdx]}
               </span>
               <span>{Math.round(((stageIdx + 1) / PROGRESS_STAGES.length) * 100)}%</span>
             </div>
-            <div className="h-2 rounded-full bg-indigo-100 overflow-hidden">
+            <div className="h-2 rounded-full bg-emerald-100 dark:bg-slate-800 overflow-hidden">
               <motion.div
-                className="h-full bg-gradient-to-r from-emerald-500 to-indigo-600"
+                className="h-full bg-gradient-to-r from-[#059669] to-[#6366F1]"
                 initial={{ width: '15%' }}
                 animate={{ width: `${((stageIdx + 1) / PROGRESS_STAGES.length) * 100}%` }}
-                transition={{ duration: 0.35 }}
+                transition={{ duration: 0.3 }}
               />
             </div>
           </motion.div>
@@ -297,7 +313,7 @@ export default function NewAuditPage() {
           <button
             type="submit"
             disabled={analyzing}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold shadow-[0_4px_14px_-2px_rgba(5,150,105,0.3)] transition-all duration-150 disabled:opacity-60 cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
             <span>{analyzing ? 'Analyzing Requirements...' : 'Analyze Requirements'}</span>

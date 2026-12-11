@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
+import ThemeToggle from '../../components/ThemeToggle';
 import { useWorkspace } from '../context/useWorkspace';
 
 const MAIN_NAV_ITEMS = [
@@ -69,7 +70,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
       )}
 
       <aside
-        className={`fixed top-0 left-0 bottom-0 z-50 bg-white border-r border-slate-200/90 flex flex-col justify-between transition-all duration-200 ${
+        className={`fixed top-0 left-0 bottom-0 z-50 bg-white border-r border-[#E2E8F0] dark:bg-[#0F172A] dark:border-slate-800 flex flex-col justify-between transition-all duration-200 ${
           collapsed ? 'w-[76px]' : 'w-[248px]'
         } ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
@@ -82,11 +83,11 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
               className="flex items-center gap-2.5 text-left cursor-pointer"
               title="Back to BriefReady Home"
             >
-              <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-4.5 h-4.5 text-emerald-600" />
+              <div className="w-8 h-8 rounded-xl bg-[#ECFDF5] border border-emerald-200 dark:bg-emerald-500/15 dark:border-emerald-400/30 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-4.5 h-4.5 text-[#059669] dark:text-emerald-400" />
               </div>
               {!collapsed && (
-                <span className="text-[16px] font-bold tracking-tight text-slate-900 whitespace-nowrap">
+                <span className="font-display text-[16px] font-bold tracking-tight text-[#0F172A] dark:text-white whitespace-nowrap">
                   BriefReady
                 </span>
               )}
@@ -96,7 +97,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
               type="button"
               onClick={() => setCollapsed((c) => !c)}
               aria-label="Toggle sidebar width"
-              className="hidden lg:inline-flex p-1.5 rounded-lg border border-slate-200 text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+              className="hidden lg:inline-flex p-1.5 rounded-lg border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] hover:bg-[#F6F8FC] dark:border-slate-700 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/[0.06] transition-colors duration-150 cursor-pointer"
             >
               {collapsed ? (
                 <ChevronRight className="w-4 h-4" />
@@ -109,7 +110,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Close navigation menu"
-              className="lg:hidden p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-slate-800 cursor-pointer"
+              className="lg:hidden p-1.5 rounded-lg border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] dark:border-slate-700 dark:text-slate-400 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -122,7 +123,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
               setMobileOpen(false);
               navigate('/dashboard/new-audit');
             }}
-            className={`w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-xs transition mb-6 cursor-pointer whitespace-nowrap`}
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm shadow-[0_2px_10px_-2px_rgba(5,150,105,0.35)] transition-all duration-150 mb-6 cursor-pointer whitespace-nowrap"
           >
             <Plus className="w-4 h-4 shrink-0" />
             {!collapsed && <span>New Project</span>}
@@ -141,10 +142,10 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
                   className={({ isActive }) =>
                     `flex items-center ${
                       collapsed ? 'justify-center px-2' : 'gap-3 px-3.5'
-                    } py-2.5 rounded-xl text-sm transition-colors whitespace-nowrap ${
+                    } py-2.5 rounded-xl text-sm transition-all duration-150 whitespace-nowrap ${
                       isActive
-                        ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200/80'
-                        : 'text-slate-700 font-medium hover:bg-slate-50 hover:text-slate-900 border border-transparent'
+                        ? 'bg-[#ECFDF5] text-[#059669] font-semibold border border-emerald-200/80 shadow-2xs dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
+                        : 'text-[#64748B] font-medium hover:bg-[#F6F8FC] hover:text-[#0F172A] border border-transparent dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-white'
                     }`
                   }
                 >
@@ -152,7 +153,9 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
                     <>
                       <Icon
                         className={`w-4.5 h-4.5 shrink-0 ${
-                          isActive ? 'text-emerald-600' : 'text-slate-400'
+                          isActive
+                            ? 'text-[#059669] dark:text-emerald-400'
+                            : 'text-[#64748B] dark:text-slate-400'
                         }`}
                       />
                       {!collapsed && <span>{item.label}</span>}
@@ -164,47 +167,57 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
           </nav>
         </div>
 
-        {/* Bottom: Settings & User Profile */}
-        <div className="p-4 border-t border-slate-200/90 space-y-3 bg-white">
-          <NavLink
-            to="/dashboard/settings"
-            onClick={handleNavClick}
-            title={collapsed ? 'Settings' : undefined}
-            className={({ isActive }) =>
-              `flex items-center ${
-                collapsed ? 'justify-center px-2' : 'gap-3 px-3.5'
-              } py-2 rounded-xl text-sm transition-colors whitespace-nowrap ${
-                isActive
-                  ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200/80'
-                  : 'text-slate-700 font-medium hover:bg-slate-50 hover:text-slate-900 border border-transparent'
-              }`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <Settings
-                  className={`w-4.5 h-4.5 shrink-0 ${
-                    isActive ? 'text-emerald-600' : 'text-slate-400'
-                  }`}
-                />
-                {!collapsed && <span>Settings</span>}
-              </>
-            )}
-          </NavLink>
+        {/* Bottom: Settings, Theme Toggle & User Profile */}
+        <div className="p-4 border-t border-[#E2E8F0] dark:border-slate-800 space-y-2.5 bg-white dark:bg-[#0F172A]">
+          <div className={`flex items-center ${collapsed ? 'flex-col gap-2' : 'gap-2'}`}>
+            <NavLink
+              to="/dashboard/settings"
+              onClick={handleNavClick}
+              title={collapsed ? 'Settings' : undefined}
+              className={({ isActive }) =>
+                `flex-1 flex items-center ${
+                  collapsed ? 'justify-center px-2 w-full' : 'gap-3 px-3.5'
+                } py-2 rounded-xl text-sm transition-all duration-150 whitespace-nowrap ${
+                  isActive
+                    ? 'bg-[#ECFDF5] text-[#059669] font-semibold border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
+                    : 'text-[#64748B] font-medium hover:bg-[#F6F8FC] hover:text-[#0F172A] border border-transparent dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-white'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <Settings
+                    className={`w-4.5 h-4.5 shrink-0 ${
+                      isActive
+                        ? 'text-[#059669] dark:text-emerald-400'
+                        : 'text-[#64748B] dark:text-slate-400'
+                    }`}
+                  />
+                  {!collapsed && <span>Settings</span>}
+                </>
+              )}
+            </NavLink>
+
+            <ThemeToggle compact />
+          </div>
 
           <div
-            className={`pt-3 border-t border-slate-100 flex items-center ${
+            className={`pt-3 border-t border-[#E2E8F0] dark:border-slate-800 flex items-center ${
               collapsed ? 'flex-col gap-2' : 'justify-between gap-2'
             }`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#ECFDF5] border border-emerald-200 text-[#059669] dark:bg-emerald-500/20 dark:border-emerald-400/30 dark:text-emerald-300 text-xs font-bold flex items-center justify-center shrink-0">
                 {initials}
               </div>
               {!collapsed && (
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold text-slate-900 truncate">{displayName}</div>
-                  <div className="text-[11px] text-slate-500 truncate">{displayRole}</div>
+                  <div className="text-xs font-semibold text-[#0F172A] dark:text-white truncate">
+                    {displayName}
+                  </div>
+                  <div className="text-[11px] text-[#64748B] dark:text-slate-400 truncate">
+                    {displayRole}
+                  </div>
                 </div>
               )}
             </div>
@@ -217,7 +230,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
               }}
               title="Sign Out"
               aria-label="Sign Out"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer shrink-0"
+              className="p-1.5 rounded-lg text-[#64748B] hover:text-rose-600 hover:bg-[#FFF1F2] dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-500/10 transition-colors duration-150 cursor-pointer shrink-0"
             >
               <LogOut className="w-4 h-4" />
             </button>

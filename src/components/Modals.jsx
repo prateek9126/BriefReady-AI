@@ -13,24 +13,29 @@ function ModalShell({ open, onClose, title, maxWidth = 'max-w-lg', children }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[100] bg-slate-900/45 dark:bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={{ opacity: 0, scale: 0.97, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            exit={{ opacity: 0, scale: 0.97, y: 10 }}
+            transition={{ duration: 0.16 }}
             onClick={(e) => e.stopPropagation()}
-            className={`w-full ${maxWidth} rounded-2xl bg-[#0B151D] border border-white/15 p-6 shadow-2xl relative`}
+            className={`w-full ${maxWidth} rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-2xl dark:bg-[#0B151D] dark:border-white/15 relative`}
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute top-4 right-4 p-1.5 rounded-lg bg-white/[0.06] border border-white/10 text-slate-300 hover:text-white cursor-pointer"
+              className="absolute top-4 right-4 p-1.5 rounded-lg bg-[#F6F8FC] border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] transition-colors duration-150 dark:bg-white/[0.06] dark:border-white/10 dark:text-slate-300 dark:hover:text-white cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
-            {title && <h3 className="text-xl font-bold text-white mb-2 pr-8">{title}</h3>}
+            {title && (
+              <h3 className="font-display text-xl font-bold text-[#0F172A] dark:text-white mb-2 pr-8">
+                {title}
+              </h3>
+            )}
             {children}
           </motion.div>
         </motion.div>
@@ -95,7 +100,7 @@ export function AuthModal({ mode, open, onClose, onEnterDashboard }) {
       }}
       title={effectiveMode === 'signin' ? 'Sign In to BriefReady' : 'Get Started Free'}
     >
-      <p className="text-sm text-slate-400 mb-4">
+      <p className="text-sm text-[#64748B] dark:text-slate-400 mb-4">
         {effectiveMode === 'signin'
           ? 'Sign in with your account or try the seeded demo workspace.'
           : 'Create your BriefReady account backed by persistent JSON storage.'}
@@ -105,7 +110,7 @@ export function AuthModal({ mode, open, onClose, onEnterDashboard }) {
         <button
           type="button"
           onClick={fillDemoAccount}
-          className="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 hover:bg-emerald-500/25 cursor-pointer font-medium"
+          className="px-3 py-1.5 rounded-lg bg-[#ECFDF5] border border-emerald-200 text-[#059669] hover:bg-emerald-100/80 dark:bg-emerald-500/15 dark:border-emerald-400/35 dark:text-emerald-200 dark:hover:bg-emerald-500/25 cursor-pointer font-semibold transition-colors duration-150"
         >
           Fill Demo Credentials (alex@briefready.dev)
         </button>
@@ -119,7 +124,7 @@ export function AuthModal({ mode, open, onClose, onEnterDashboard }) {
             onChange={(e) => setName(e.target.value)}
             placeholder="Your Full Name"
             required
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-white/[0.04] dark:border-white/15 dark:text-white dark:placeholder-slate-500 dark:focus:border-emerald-400"
           />
         )}
         <input
@@ -128,7 +133,7 @@ export function AuthModal({ mode, open, onClose, onEnterDashboard }) {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@agency.com"
           required
-          className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-white/[0.04] dark:border-white/15 dark:text-white dark:placeholder-slate-500 dark:focus:border-emerald-400"
         />
         <input
           type="password"
@@ -137,18 +142,18 @@ export function AuthModal({ mode, open, onClose, onEnterDashboard }) {
           placeholder="Password (min 6 characters)"
           required
           minLength={6}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-white/[0.04] dark:border-white/15 dark:text-white dark:placeholder-slate-500 dark:focus:border-emerald-400"
         />
 
         {error && (
-          <div className="text-xs text-rose-200 bg-rose-500/15 border border-rose-500/35 rounded-lg p-3">
+          <div className="text-xs text-rose-700 bg-[#FFF1F2] border border-rose-200 dark:text-rose-200 dark:bg-rose-500/15 dark:border-rose-500/35 rounded-xl p-3">
             {error}
           </div>
         )}
 
         {status && (
-          <div className="text-xs text-emerald-200 bg-emerald-500/15 border border-emerald-400/35 rounded-lg p-3 flex items-start gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+          <div className="text-xs text-[#059669] bg-[#ECFDF5] border border-emerald-200 dark:text-emerald-200 dark:bg-emerald-500/15 dark:border-emerald-400/35 rounded-xl p-3 flex items-start gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{status}</span>
           </div>
         )}
@@ -156,7 +161,7 @@ export function AuthModal({ mode, open, onClose, onEnterDashboard }) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-[#051B14] font-semibold text-sm hover:brightness-110 transition cursor-pointer"
+          className="w-full py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm shadow-[0_4px_14px_-2px_rgba(5,150,105,0.3)] transition-all duration-150 cursor-pointer"
         >
           {loading
             ? 'Authenticating...'
@@ -196,11 +201,11 @@ const DEMO_STEPS = [
   },
   {
     step: 4,
-    title: 'Interactive Evidence Mapping',
-    badge: 'Bidirectional Trace',
+    title: 'Interactive Evidence Highlighting',
+    badge: 'Bidirectional Spotlight',
     summary:
-      'Curved SVG connectors link highlighted phrases in the source message directly to Confirmed Facts and Unclear Terms cards.',
-    preview: 'Hovering any requirement highlights all repeated occurrences in the client chat.',
+      'Highlighted phrases in the source message and organized evidence labels synchronize cleanly with Confirmed Facts and Unclear Terms cards.',
+    preview: 'Hovering any quote or requirement card highlights every matching source phrase.',
   },
   {
     step: 5,
@@ -229,7 +234,7 @@ const DEMO_STEPS = [
   {
     step: 8,
     title: 'ML Fallback Recommendations',
-    badge: 'Purple ML-Assumed Default',
+    badge: 'ML-Assumed Default',
     summary:
       'TF-IDF + Cosine Similarity matches similar approved briefs to suggest Vercel/Render hosting, Stripe USD, and 4–6 week timeline—labeled ML-Assumed Default.',
     preview: 'Never auto-promoted to client-confirmed until explicitly approved.',
@@ -272,8 +277,8 @@ export function DemoModal({ open, onClose, onLaunchAudit }) {
       maxWidth="max-w-2xl"
     >
       <div className="space-y-4">
-        <div className="flex items-center justify-between text-xs text-slate-400">
-          <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-semibold">
+        <div className="flex items-center justify-between text-xs text-[#64748B] dark:text-slate-400">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] border border-emerald-200 text-[#059669] dark:bg-emerald-500/15 dark:border-emerald-400/30 dark:text-emerald-300 font-semibold">
             {current.badge}
           </span>
           <span className="font-mono-code">
@@ -282,24 +287,26 @@ export function DemoModal({ open, onClose, onLaunchAudit }) {
         </div>
 
         {/* Progress Bar */}
-        <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+        <div className="h-1.5 w-full rounded-full bg-[#E2E8F0] dark:bg-white/10 overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-emerald-400 to-purple-400 transition-all duration-300"
+            className="h-full bg-gradient-to-r from-[#059669] to-[#6366F1] transition-all duration-200"
             style={{ width: `${((stepIdx + 1) / DEMO_STEPS.length) * 100}%` }}
           />
         </div>
 
-        <div className="rounded-2xl bg-[#060C12] border border-emerald-400/25 p-5 space-y-3">
+        <div className="rounded-2xl bg-[#F6F8FC] border border-[#E2E8F0] p-5 space-y-3 dark:bg-[#060C12] dark:border-emerald-400/25">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-[#ECFDF5] border border-emerald-200 flex items-center justify-center text-[#059669] dark:bg-emerald-500/15 dark:border-emerald-400/30 dark:text-emerald-300 shrink-0">
               <Play className="w-4 h-4 fill-current" />
             </div>
-            <h4 className="text-base font-bold text-white">{current.title}</h4>
+            <h4 className="text-base font-bold text-[#0F172A] dark:text-white">{current.title}</h4>
           </div>
 
-          <p className="text-sm text-slate-300 leading-relaxed">{current.summary}</p>
+          <p className="text-sm text-[#0F172A]/85 dark:text-slate-300 leading-relaxed">
+            {current.summary}
+          </p>
 
-          <div className="rounded-xl bg-white/[0.04] border border-white/10 p-3 text-xs text-emerald-200 font-mono-code">
+          <div className="rounded-xl bg-white border border-[#E2E8F0] p-3 text-xs text-[#059669] font-medium font-mono-code dark:bg-white/[0.04] dark:border-white/10 dark:text-emerald-200">
             {current.preview}
           </div>
         </div>
@@ -312,8 +319,10 @@ export function DemoModal({ open, onClose, onLaunchAudit }) {
               type="button"
               onClick={() => setStepIdx(idx)}
               aria-label={`Demo step ${s.step}`}
-              className={`h-2 rounded-full transition-all cursor-pointer ${
-                idx === stepIdx ? 'w-7 bg-emerald-400' : 'w-2 bg-slate-600 hover:bg-slate-400'
+              className={`h-2 rounded-full transition-all duration-150 cursor-pointer ${
+                idx === stepIdx
+                  ? 'w-7 bg-[#059669] dark:bg-emerald-400'
+                  : 'w-2 bg-slate-300 hover:bg-slate-400 dark:bg-slate-600 dark:hover:bg-slate-400'
               }`}
             />
           ))}
@@ -325,7 +334,7 @@ export function DemoModal({ open, onClose, onLaunchAudit }) {
               type="button"
               disabled={stepIdx === 0}
               onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
-              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-white/15 text-xs font-semibold text-slate-200 disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F6F8FC] disabled:opacity-40 transition-colors duration-150 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/[0.06] cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
               Prev
@@ -334,7 +343,7 @@ export function DemoModal({ open, onClose, onLaunchAudit }) {
               type="button"
               disabled={stepIdx === DEMO_STEPS.length - 1}
               onClick={() => setStepIdx((i) => Math.min(DEMO_STEPS.length - 1, i + 1))}
-              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-white/15 text-xs font-semibold text-slate-200 disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F6F8FC] disabled:opacity-40 transition-colors duration-150 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/[0.06] cursor-pointer"
             >
               Next
               <ChevronRight className="w-4 h-4" />
@@ -347,7 +356,7 @@ export function DemoModal({ open, onClose, onLaunchAudit }) {
               onClose();
               onLaunchAudit();
             }}
-            className="px-5 py-2 rounded-xl bg-emerald-500 text-[#051B14] text-xs sm:text-sm font-semibold hover:bg-emerald-400 transition cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors duration-150 cursor-pointer"
           >
             Try Live Workspace Now →
           </button>
@@ -365,14 +374,14 @@ export function LegalModal({ type, open, onClose }) {
       onClose={onClose}
       title={isPrivacy ? 'Privacy Policy (BriefReady)' : 'Terms of Use (BriefReady)'}
     >
-      <div className="text-sm text-slate-300 space-y-3 leading-relaxed">
+      <div className="text-sm text-[#0F172A] dark:text-slate-300 space-y-3 leading-relaxed">
         {isPrivacy ? (
           <>
             <p>
               BriefReady processes client brief text solely to extract verified project requirements,
               flag ambiguities, and generate clarification prompts.
             </p>
-            <p className="text-slate-400">
+            <p className="text-[#64748B] dark:text-slate-400">
               Project audits, scope baselines, and feedback are persisted securely in structured JSON
               storage without third-party data resale.
             </p>
@@ -383,7 +392,7 @@ export function LegalModal({ type, open, onClose }) {
               BriefReady is built by Team Black Rocket as an evidence-anchored project scoping
               assistant for freelancers, contractors, and digital agencies.
             </p>
-            <p className="text-slate-400">
+            <p className="text-[#64748B] dark:text-slate-400">
               Teams remain responsible for reviewing final locked Statements of Work (Scope v1.0)
               prior to client sign-off.
             </p>

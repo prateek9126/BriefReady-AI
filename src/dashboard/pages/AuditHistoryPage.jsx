@@ -21,38 +21,38 @@ export default function AuditHistoryPage() {
 
   return (
     <div className="space-y-5">
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <History className="w-5 h-5 text-indigo-600" />
+            <h1 className="font-display text-xl font-bold text-[#0F172A] dark:text-white flex items-center gap-2">
+              <History className="w-5 h-5 text-[#059669]" />
               Audit History
             </h1>
-            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FFFBEB] text-amber-800 border border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30">
               {currentUser ? 'JSON Persisted' : 'Demonstration Data'}
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1">
             Search past client brief audits and reload any snapshot into Active Audit.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-2.5" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search project or client..."
-              className="pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-indigo-500"
+              className="pl-9 pr-3 py-2 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-xs text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
             />
           </div>
 
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 bg-white focus:outline-none focus:border-indigo-500"
+            className="px-3 py-2 rounded-xl bg-[#F6F8FC] border border-[#E2E8F0] text-xs text-[#0F172A] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#059669]/12 focus:border-[#059669] transition-all duration-150 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
           >
             <option value="All">All Categories</option>
             {PROJECT_CATEGORIES.map((c) => (
@@ -77,25 +77,27 @@ export default function AuditHistoryPage() {
               return (
                 <div
                   key={item.id}
-                  className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-4 hover:border-indigo-300 transition"
+                  className="bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-wrap items-center justify-between gap-4 hover:border-emerald-300 dark:hover:border-emerald-500/40 transition-all duration-150"
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-sm font-bold text-slate-900">{item.projectName}</h2>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                      <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
+                        {item.projectName}
+                      </h2>
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F6F8FC] border border-[#E2E8F0] text-[#64748B] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300">
                         {item.category}
                       </span>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#059669] dark:bg-emerald-500/20 dark:text-emerald-300">
                         {item.source}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#64748B] dark:text-slate-400">
                       {item.clientName} · Audited {item.createdAt}
                     </p>
-                    <div className="text-[11px] font-medium text-slate-600 pt-1">
-                      <span className="text-emerald-700 font-semibold">{m.confirmedPct}% Confirmed</span>{' '}
-                      · <span className="text-amber-700">{m.unclearPct}% Unclear</span> ·{' '}
-                      <span className="text-rose-700">{m.missingPct}% Missing</span>
+                    <div className="text-[11px] font-medium text-[#64748B] dark:text-slate-400 pt-1">
+                      <span className="text-[#059669] font-semibold">{m.confirmedPct}% Confirmed</span>{' '}
+                      · <span className="text-amber-600">{m.unclearPct}% Unclear</span> ·{' '}
+                      <span className="text-rose-600">{m.missingPct}% Missing</span>
                     </div>
                   </div>
 
@@ -106,7 +108,7 @@ export default function AuditHistoryPage() {
                         loadAuditFromHistory(item.id);
                         navigate('/dashboard/active-audit');
                       }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold transition-colors duration-150 cursor-pointer"
                     >
                       <span>Open Audit</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -128,19 +130,22 @@ export default function AuditHistoryPage() {
         </div>
 
         {/* Recent Activity Feed */}
-        <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3 h-fit">
-          <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <Activity className="w-4 h-4 text-emerald-600" />
+        <div className="lg:col-span-4 bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-3 h-fit">
+          <h2 className="text-sm font-bold text-[#0F172A] dark:text-white flex items-center gap-2">
+            <Activity className="w-4 h-4 text-[#059669]" />
             Recent Activity (Demo)
           </h2>
           <div className="space-y-3">
             {activityLog.map((act) => (
-              <div key={act.id} className="pb-3 border-b border-slate-100 last:border-none last:pb-0">
+              <div
+                key={act.id}
+                className="pb-3 border-b border-[#E2E8F0] dark:border-slate-800 last:border-none last:pb-0"
+              >
                 <div className="flex items-center justify-between text-[11px] mb-0.5">
-                  <span className="font-semibold text-slate-900">{act.project}</span>
-                  <span className="text-slate-400">{act.time}</span>
+                  <span className="font-semibold text-[#0F172A] dark:text-white">{act.project}</span>
+                  <span className="text-[#64748B] dark:text-slate-400">{act.time}</span>
                 </div>
-                <p className="text-xs text-slate-600">{act.action}</p>
+                <p className="text-xs text-[#64748B] dark:text-slate-400">{act.action}</p>
               </div>
             ))}
           </div>

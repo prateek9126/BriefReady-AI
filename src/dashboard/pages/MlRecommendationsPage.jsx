@@ -229,7 +229,7 @@ export default function MlRecommendationsPage() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold cursor-pointer"
             >
               Save to Historical Briefs
             </button>
@@ -382,7 +382,7 @@ export default function MlRecommendationsPage() {
                         title: rec.title,
                       })
                     }
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-[11px] font-semibold transition-colors duration-150 cursor-pointer"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     {isAccepted ? 'Accepted Assumption' : 'Accept as Planning Assumption'}

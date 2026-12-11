@@ -65,11 +65,11 @@ export default function ClientReviewPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F4F6FA] flex items-center justify-center p-6">
-        <div className="w-full max-w-2xl bg-white rounded-2xl border border-slate-200 p-8 space-y-4 animate-pulse">
-          <div className="h-6 bg-slate-200 rounded w-1/3" />
-          <div className="h-4 bg-slate-100 rounded w-2/3" />
-          <div className="h-32 bg-slate-100 rounded" />
+      <div className="min-h-screen bg-[#F6F8FC] dark:bg-[#0B1117] flex items-center justify-center p-6">
+        <div className="w-full max-w-2xl bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-8 space-y-4 animate-pulse">
+          <div className="h-6 bg-slate-200 dark:bg-slate-800 rounded w-1/3" />
+          <div className="h-4 bg-slate-100 dark:bg-slate-800 rounded w-2/3" />
+          <div className="h-32 bg-slate-100 dark:bg-slate-800 rounded" />
         </div>
       </div>
     );
@@ -77,11 +77,13 @@ export default function ClientReviewPage() {
 
   if (error || !brief) {
     return (
-      <div className="min-h-screen bg-[#F4F6FA] flex items-center justify-center p-6">
-        <div className="max-w-md bg-white rounded-2xl border border-rose-200 p-6 text-center space-y-3 shadow-sm">
+      <div className="min-h-screen bg-[#F6F8FC] dark:bg-[#0B1117] flex items-center justify-center p-6">
+        <div className="max-w-md bg-white dark:bg-[#111923] rounded-2xl border border-rose-200 dark:border-rose-500/30 p-6 text-center space-y-3 shadow-sm">
           <AlertTriangle className="w-8 h-8 text-rose-500 mx-auto" />
-          <h1 className="text-lg font-bold text-slate-900">Review Link Unavailable</h1>
-          <p className="text-xs text-slate-600">{error}</p>
+          <h1 className="text-lg font-bold text-[#0F172A] dark:text-white">
+            Review Link Unavailable
+          </h1>
+          <p className="text-xs text-[#64748B] dark:text-slate-400">{error}</p>
         </div>
       </div>
     );
@@ -90,17 +92,19 @@ export default function ClientReviewPage() {
   const mlAssumptions = (brief.missingDecisions || []).filter((m) => m.status === 'ml-assumed');
 
   return (
-    <div className="min-h-screen bg-[#F4F6FA] text-slate-900 py-8 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#F6F8FC] text-[#0F172A] dark:bg-[#0B1117] dark:text-slate-100 py-8 px-4 sm:px-6 transition-colors duration-200">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Header */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm mb-1">
+            <div className="flex items-center gap-2 text-[#059669] dark:text-emerald-400 font-bold text-sm mb-1">
               <ShieldCheck className="w-5 h-5" />
               <span>BriefReady · Client Scope Review Portal</span>
             </div>
-            <h1 className="text-2xl font-bold text-slate-900">{brief.projectName}</h1>
-            <p className="text-xs text-slate-500 mt-1">
+            <h1 className="font-display text-2xl font-bold text-[#0F172A] dark:text-white">
+              {brief.projectName}
+            </h1>
+            <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1">
               Prepared for {shareInfo?.clientName} · Version {brief.version} · Link expires{' '}
               {shareInfo?.expiresAt?.slice(0, 10)}
             </p>
@@ -109,8 +113,8 @@ export default function ClientReviewPage() {
           <span
             className={`px-3 py-1 rounded-full text-xs font-bold ${
               brief.approvalStatus === 'Client-Approved Scope'
-                ? 'bg-emerald-100 text-emerald-800'
-                : 'bg-indigo-100 text-indigo-800'
+                ? 'bg-[#ECFDF5] text-[#059669] border border-emerald-200'
+                : 'bg-[#EEF2FF] text-[#6366F1] border border-indigo-200'
             }`}
           >
             {brief.approvalStatus}
@@ -156,10 +160,10 @@ export default function ClientReviewPage() {
                         key={opt}
                         type="button"
                         onClick={() => setAnswers((p) => ({ ...p, [q.id]: opt }))}
-                        className={`px-3 py-1 rounded-lg border text-xs cursor-pointer ${
+                        className={`px-3 py-1 rounded-lg border text-xs transition-colors duration-150 cursor-pointer ${
                           answers[q.id] === opt
-                            ? 'bg-indigo-600 text-white border-indigo-600'
-                            : 'bg-white text-slate-700 border-slate-200'
+                            ? 'bg-[#059669] text-white border-[#059669]'
+                            : 'bg-white text-[#0F172A] border-[#E2E8F0] hover:bg-[#F6F8FC]'
                         }`}
                       >
                         {opt}

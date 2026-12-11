@@ -42,12 +42,12 @@ export default function IntegrationsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-        <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <Plug className="w-5 h-5 text-indigo-600" />
+      <div className="bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+        <h1 className="font-display text-xl font-bold text-[#0F172A] dark:text-white flex items-center gap-2">
+          <Plug className="w-5 h-5 text-[#059669]" />
           Integration Hub
         </h1>
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1">
           Connect messaging channels and issue trackers to streamline brief intake.
         </p>
       </div>
@@ -56,19 +56,19 @@ export default function IntegrationsPage() {
         {items.map((item) => (
           <div
             key={item.id}
-            className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex items-center justify-between gap-4"
+            className="bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex items-center justify-between gap-4"
           >
             <div>
-              <h2 className="text-sm font-bold text-slate-900">{item.name}</h2>
-              <p className="text-xs text-slate-500 mt-1">{item.desc}</p>
+              <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">{item.name}</h2>
+              <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1">{item.desc}</p>
             </div>
             <button
               type="button"
               onClick={() => toggle(item.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer shrink-0 ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors duration-150 cursor-pointer shrink-0 ${
                 item.connected
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                  : 'bg-indigo-600 border-indigo-600 text-white'
+                  ? 'bg-[#ECFDF5] border-emerald-200 text-[#059669] dark:bg-emerald-500/20 dark:border-emerald-500/30 dark:text-emerald-300'
+                  : 'bg-[#059669] border-[#059669] hover:bg-[#047857] text-white'
               }`}
             >
               {item.connected ? 'Connected' : 'Connect'}

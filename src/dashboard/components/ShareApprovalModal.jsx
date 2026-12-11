@@ -68,7 +68,7 @@ export default function ShareApprovalModal({ open, onClose, project, currentUser
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl bg-white rounded-2xl border border-slate-200 p-6 shadow-2xl space-y-4 relative"
+        className="w-full max-w-xl bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-2xl space-y-4 relative"
       >
         <button
           type="button"
@@ -105,7 +105,7 @@ export default function ShareApprovalModal({ open, onClose, project, currentUser
             type="button"
             disabled={loading}
             onClick={handleGenerate}
-            className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
+            className="px-4 py-1.5 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold transition-colors duration-150 cursor-pointer"
           >
             {loading ? 'Creating...' : '+ Generate Review Link'}
           </button>

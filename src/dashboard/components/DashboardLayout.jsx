@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, CheckCircle2, LogIn, Menu, ShieldCheck } from 'lucide-react';
 import Sidebar from './Sidebar';
+import ThemeToggle from '../../components/ThemeToggle';
 import { authApi } from '../../services/api';
 import { useWorkspace } from '../context/useWorkspace';
 
@@ -31,7 +32,7 @@ export default function DashboardLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-[#0F172A] flex">
+    <div className="min-h-screen bg-[#F6F8FC] text-[#0F172A] dark:bg-[#0B1117] dark:text-slate-100 flex transition-colors duration-200">
       <Sidebar
         collapsed={collapsed}
         setCollapsed={setCollapsed}
@@ -45,43 +46,46 @@ export default function DashboardLayout() {
         }`}
       >
         {/* Mobile Top Bar */}
-        <header className="lg:hidden sticky top-0 z-30 bg-white border-b border-slate-200 px-4 h-14 flex items-center justify-between">
+        <header className="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] dark:bg-[#0F172A]/95 dark:border-slate-800 px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation"
-              className="p-2 rounded-lg border border-slate-200 text-slate-700 cursor-pointer"
+              className="p-2 rounded-xl border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F6F8FC] dark:border-slate-700 dark:text-slate-200 dark:hover:bg-white/[0.06] cursor-pointer"
             >
               <Menu className="w-4 h-4" />
             </button>
-            <div className="flex items-center gap-1.5 font-bold text-sm text-slate-900">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <div className="flex items-center gap-1.5 font-display font-bold text-sm text-[#0F172A] dark:text-white">
+              <ShieldCheck className="w-4 h-4 text-[#059669]" />
               <span>BriefReady</span>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() => navigate('/')}
-            className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            Landing
-          </button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle compact />
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-[#F6F8FC] dark:text-slate-300 dark:hover:text-white transition-colors duration-150 cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Landing
+            </button>
+          </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-7 max-w-[1440px] w-full mx-auto space-y-4">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto space-y-5">
           {authChecked && !currentUser && (
-            <div className="bg-white rounded-2xl border border-indigo-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-              <div className="text-xs text-slate-600">
-                <strong className="text-slate-900">Preview Session:</strong> Sign in to persist
-                audits, scope baselines, and logs permanently to JSON files on the server.
+            <div className="bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+              <div className="text-xs text-[#64748B] dark:text-slate-400">
+                <strong className="text-[#0F172A] dark:text-white">Preview Session:</strong> Sign in
+                to persist audits, scope baselines, and logs permanently to JSON files on the server.
               </div>
               <button
                 type="button"
                 disabled={connecting}
                 onClick={handleQuickDemoSignIn}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold shadow-[0_2px_8px_rgba(5,150,105,0.22)] transition-all duration-150 cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" />
                 {connecting ? 'Connecting...' : 'Sign In with Demo Account'}
@@ -91,10 +95,10 @@ export default function DashboardLayout() {
 
           {!authChecked ? (
             <div className="space-y-4 animate-pulse">
-              <div className="h-20 bg-white rounded-2xl border border-slate-200" />
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <div className="h-64 bg-white rounded-2xl border border-slate-200" />
-                <div className="h-64 bg-white rounded-2xl border border-slate-200" />
+              <div className="h-20 bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800" />
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div className="h-64 bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800" />
+                <div className="h-64 bg-white dark:bg-[#111923] rounded-2xl border border-[#E2E8F0] dark:border-slate-800" />
               </div>
             </div>
           ) : (
@@ -102,7 +106,7 @@ export default function DashboardLayout() {
               key={location.pathname}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.18 }}
             >
               <Outlet />
             </motion.div>
@@ -112,7 +116,7 @@ export default function DashboardLayout() {
 
       {/* Global Dashboard Toast */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-[90] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl border border-emerald-400/40">
+        <div className="fixed bottom-5 right-5 z-[90] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0F172A] text-white text-sm font-medium shadow-xl border border-emerald-500/40">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toast}</span>
         </div>
